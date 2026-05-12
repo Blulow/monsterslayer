@@ -9,7 +9,7 @@ gradient = SubResource("Gradient_l7qa3")
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l7qa3"]
 size = Vector2(64, 64)
 
-[node name="Tile" type="StaticBody2D" unique_id=330565173]
+[node name="Tile" type="StaticBody2D" unique_id=330565173 groups=["tile"]]
 
 [node name="Tile" type="Sprite2D" parent="." unique_id=950422260]
 texture = SubResource("GradientTexture2D_aqkg6")

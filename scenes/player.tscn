@@ -1,21 +1,117 @@
 [gd_scene format=3 uid="uid://bl7b16g8ttnby"]
 
 [ext_resource type="Script" uid="uid://l6na7rkwxixq" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://bm3xaey03bh0t" path="res://assets/images/player/player_idle.png" id="2_g2els"]
+[ext_resource type="Texture2D" uid="uid://bbtkglpy8bdxl" path="res://assets/images/player/player_climb.png" id="2_tuyoq"]
+[ext_resource type="Texture2D" uid="uid://c2p3sqfgxtliu" path="res://assets/images/player/player_jump.png" id="4_fjrip"]
+[ext_resource type="Texture2D" uid="uid://1ixlvkiqfu6x" path="res://assets/images/player/player_walk.png" id="6_ur7pv"]
+[ext_resource type="Texture2D" uid="uid://cx7rjvqtdw2ry" path="res://assets/images/player/hand.png" id="7_fjrip"]
 
-[sub_resource type="Gradient" id="Gradient_3vyb7"]
-colors = PackedColorArray(0, 1, 1, 1, 0, 1, 1, 1)
+[sub_resource type="AtlasTexture" id="AtlasTexture_y4r1p"]
+atlas = ExtResource("2_tuyoq")
+region = Rect2(0, 0, 32, 32)
 
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_g2els"]
-gradient = SubResource("Gradient_3vyb7")
+[sub_resource type="AtlasTexture" id="AtlasTexture_d2wvv"]
+atlas = ExtResource("2_tuyoq")
+region = Rect2(32, 0, 32, 32)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_3vyb7"]
-size = Vector2(64, 64)
+[sub_resource type="AtlasTexture" id="AtlasTexture_qhqgy"]
+atlas = ExtResource("2_g2els")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_dqkch"]
+atlas = ExtResource("2_g2els")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3v2ag"]
+atlas = ExtResource("6_ur7pv")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jej6c"]
+atlas = ExtResource("6_ur7pv")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f1ej7"]
+atlas = ExtResource("6_ur7pv")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_oprun"]
+atlas = ExtResource("6_ur7pv")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_qlg0r"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y4r1p")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d2wvv")
+}],
+"loop": true,
+"name": &"climb",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qhqgy")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_dqkch")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 1.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_fjrip")
+}],
+"loop": true,
+"name": &"jump",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3v2ag")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jej6c")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f1ej7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_oprun")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyoq"]
+radius = 20.0
+height = 78.0
 
 [node name="Player" type="CharacterBody2D" unique_id=90927509]
+z_index = 1
 script = ExtResource("1_3vyb7")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1921666419]
-texture = SubResource("GradientTexture2D_g2els")
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1091339214]
+scale = Vector2(3, 3)
+sprite_frames = SubResource("SpriteFrames_qlg0r")
+animation = &"jump"
+autoplay = "idle"
+frame_progress = 0.276868
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1775111824]
-shape = SubResource("RectangleShape2D_3vyb7")
+position = Vector2(-4, 8)
+shape = SubResource("CapsuleShape2D_tuyoq")
+
+[node name="Hand" type="Sprite2D" parent="." unique_id=2059768424]
+scale = Vector2(3, 3)
+texture = ExtResource("7_fjrip")
+offset = Vector2(6, 0.5)
+
+[node name="GunTip" type="Node2D" parent="Hand" unique_id=301840913]
+position = Vector2(13, -0.5)

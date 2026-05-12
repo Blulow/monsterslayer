@@ -22,11 +22,11 @@ func spawn_tile_border() -> void:
 	for i in range(-1, MAP_WIDTH + 1):
 		spawn_tile(tile_scene, Vector2(i, -1) * TILE_STEP)
 	for i in range(-1, MAP_WIDTH + 1):
-		spawn_tile(tile_scene, Vector2(i, MAP_HEIGHT + 1) * TILE_STEP)
+		spawn_tile(tile_scene, Vector2(i, MAP_HEIGHT) * TILE_STEP)
 	for i in range(0, MAP_HEIGHT):
 		spawn_tile(tile_scene, Vector2(-1, i) * TILE_STEP)
 	for i in range(0, MAP_HEIGHT):
-		spawn_tile(tile_scene, Vector2(MAP_WIDTH + 1, i) * TILE_STEP)
+		spawn_tile(tile_scene, Vector2(MAP_WIDTH, i) * TILE_STEP)
 
 func spawn_tiles(tile: PackedScene, width: int, height: int) -> void:
 	for x in range(width):
