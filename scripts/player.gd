@@ -22,7 +22,7 @@ var moving: bool = false
 var jumping: bool = false
 var left: bool = false
 
-var bullet_scene: PackedScene = preload("res://scenes/bullet.tscn")
+var bullet_scene: PackedScene = preload("res://scenes/player_bullet.tscn")
 var shoot_timer: float = 0.0
 
 func _process(delta: float) -> void:

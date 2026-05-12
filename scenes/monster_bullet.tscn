@@ -1,0 +1,91 @@
+[gd_scene format=3 uid="uid://c8yrdeo0a2o8u"]
+
+[ext_resource type="Script" uid="uid://dvqf4wqa5wvh6" path="res://scripts/bullets/monster_bullet.gd" id="1_janbb"]
+[ext_resource type="Texture2D" uid="uid://s7hcxro3tv27" path="res://assets/images/bullet/bullet.png" id="2_6uhyy"]
+[ext_resource type="Texture2D" uid="uid://boyf7gy5y67qo" path="res://assets/images/bullet/bullet_fade.png" id="3_81y3s"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_5g6hn"]
+atlas = ExtResource("2_6uhyy")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vumvb"]
+atlas = ExtResource("2_6uhyy")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ej1yt"]
+atlas = ExtResource("2_6uhyy")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_nskmm"]
+atlas = ExtResource("2_6uhyy")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3rw2"]
+atlas = ExtResource("3_81y3s")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fpqlu"]
+atlas = ExtResource("3_81y3s")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y35fc"]
+atlas = ExtResource("3_81y3s")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_s5la2"]
+atlas = ExtResource("3_81y3s")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_janbb"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_5g6hn")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vumvb")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ej1yt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_nskmm")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3rw2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fpqlu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y35fc")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_s5la2")
+}],
+"loop": false,
+"name": &"fade",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_onlmo"]
+radius = 4.0
+
+[node name="MonsterBullet" type="Area2D" unique_id=1610458477]
+script = ExtResource("1_janbb")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=531969781]
+sprite_frames = SubResource("SpriteFrames_janbb")
+animation = &"fade"
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=294102618]
+shape = SubResource("CircleShape2D_onlmo")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

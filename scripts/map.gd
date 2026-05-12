@@ -10,6 +10,7 @@ const TILE_STEP: int = 64
 var noise: FastNoiseLite = FastNoiseLite.new()
 
 var tile_scene: PackedScene = preload("res://scenes/tiles/tile.tscn")
+var monster_scene: PackedScene = preload("res://scenes/monster.tscn")
 
 func _ready() -> void:
 	noise.seed = randi()
@@ -17,6 +18,7 @@ func _ready() -> void:
 	
 	spawn_tile_border()
 	spawn_tiles(tile_scene, MAP_WIDTH, MAP_HEIGHT)
+	spawn_monster(monster_scene, 5, 5, 0, 0)
 
 func spawn_tile_border() -> void:
 	for i in range(-1, MAP_WIDTH + 1):
@@ -38,3 +40,19 @@ func spawn_tile(tile: PackedScene, pos: Vector2) -> void:
 	var t: Node2D = tile.instantiate()
 	world.add_child(t)
 	t.position = pos
+
+func spawn_monster(monster: PackedScene, width: int, height: int, x: int, y: int) -> void:
+	var pos: Vector2 = Vector2(randi_range(x, width), randi_range(y, height))
+	var atts: int = 0
+	while noise.get_noise_2d(pos.x, pos.y) > NOISE_THRESHOLD and atts <= 1000:
+		pos = Vector2(randi_range(x, width), randi_range(y, height))
+		atts += 1
+	if atts > 1000:
+		print("No available space, cannot spawn monster!")
+	else:
+		while noise.get_noise_2d(pos.x, pos.y + 1) <= NOISE_THRESHOLD:
+			pos.y += 1
+		var m: Node2D = monster.instantiate()
+		m.position = pos * TILE_STEP
+		m.world = world
+		world.add_child(m)
