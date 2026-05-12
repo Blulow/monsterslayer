@@ -11,8 +11,13 @@ config_version=5
 [application]
 
 config/name="Monster Slayer"
+run/main_scene="uid://b84h2yjy4sg0g"
 config/features=PackedStringArray("4.6", "Forward Plus")
-config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=1600
+window/size/viewport_height=900
 
 [physics]
 
@@ -21,3 +26,4 @@ config/icon="res://icon.svg"
 [rendering]
 
 rendering_device/driver.windows="d3d12"
+environment/defaults/default_clear_color=Color(0, 0, 0, 1)
