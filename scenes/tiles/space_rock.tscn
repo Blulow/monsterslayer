@@ -24,3 +24,7 @@ shape = SubResource("RectangleShape2D_l7qa3")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MouseDetector" unique_id=141586648]
 shape = SubResource("RectangleShape2D_fegom")
+
+[connection signal="input_event" from="MouseDetector" to="." method="_on_mouse_detector_input_event"]
+[connection signal="mouse_entered" from="MouseDetector" to="." method="_on_mouse_detector_mouse_entered"]
+[connection signal="mouse_exited" from="MouseDetector" to="." method="_on_mouse_detector_mouse_exited"]

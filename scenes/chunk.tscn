@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://oe66kw23nltx"]
+
+[ext_resource type="Script" uid="uid://cu6bmri62kig8" path="res://scripts/chunk.gd" id="1_jas4a"]
+
+[node name="Chunk" type="Node2D" unique_id=917933954]
+script = ExtResource("1_jas4a")
