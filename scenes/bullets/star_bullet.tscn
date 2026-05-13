@@ -1,0 +1,102 @@
+[gd_scene format=3 uid="uid://82peiwxveuml"]
+
+[ext_resource type="Script" uid="uid://c0nmx1qybh5g" path="res://scripts/bullets/star_bullet.gd" id="1_k8ujo"]
+[ext_resource type="Texture2D" uid="uid://ctd83xwceexjr" path="res://assets/images/bullets/star_bullet.png" id="2_dwtvn"]
+[ext_resource type="Texture2D" uid="uid://bo72w55wkfd4b" path="res://assets/images/bullets/star_bullet_fade.png" id="3_xbud4"]
+[ext_resource type="Texture2D" uid="uid://bjd63tra51tga" path="res://assets/images/bullets/star_trail.png" id="4_g0et8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8c7d4"]
+atlas = ExtResource("2_dwtvn")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bgyvu"]
+atlas = ExtResource("3_xbud4")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qkeu1"]
+atlas = ExtResource("3_xbud4")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lgiwu"]
+atlas = ExtResource("3_xbud4")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dwtvn"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8c7d4")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bgyvu")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qkeu1")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lgiwu")
+}],
+"loop": false,
+"name": &"fade",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_xbud4"]
+radius = 4.0
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gx53b"]
+atlas = ExtResource("4_g0et8")
+region = Rect2(0, 0, 64, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n21j2"]
+atlas = ExtResource("4_g0et8")
+region = Rect2(64, 0, 64, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8pgnn"]
+atlas = ExtResource("4_g0et8")
+region = Rect2(128, 0, 64, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_52n85"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gx53b")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n21j2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8pgnn")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="StarBullet" type="Area2D" unique_id=386063537]
+modulate = Color(1.1755697, 1.1755697, 1.1755697, 1)
+script = ExtResource("1_k8ujo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1275777343]
+modulate = Color(0.92156863, 0.92156863, 0.92156863, 1)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_dwtvn")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=155502354]
+shape = SubResource("CircleShape2D_xbud4")
+
+[node name="StarTrail" type="AnimatedSprite2D" parent="." unique_id=1518950498]
+modulate = Color(1, 1, 1, 0.3019608)
+position = Vector2(-86, 0)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_52n85")
+autoplay = "default"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

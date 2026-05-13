@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://ctmslmh020mqm"]
+
+[ext_resource type="Script" uid="uid://cifq87wkcwaeh" path="res://scripts/monsters/star_monster.gd" id="1_u5k6p"]
+[ext_resource type="Texture2D" uid="uid://dj2cpmedghjkq" path="res://assets/images/monsters/star_monster.png" id="2_m0g0e"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_u5k6p"]
+radius = 16.0
+
+[node name="StarMonster" type="CharacterBody2D" unique_id=1580042595]
+script = ExtResource("1_u5k6p")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1417836928]
+scale = Vector2(2, 2)
+texture = ExtResource("2_m0g0e")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=485596657]
+shape = SubResource("CircleShape2D_u5k6p")
+
+[node name="RayCast2D" type="RayCast2D" parent="." unique_id=1156729508]
+target_position = Vector2(0, 640)
+collision_mask = 2
+collide_with_areas = true
+
+[node name="RayCast2D2" type="RayCast2D" parent="." unique_id=428632450]
+rotation = 3.1415927
+target_position = Vector2(0, 640)
+collision_mask = 2
+collide_with_areas = true

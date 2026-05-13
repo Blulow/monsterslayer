@@ -8,8 +8,9 @@ glow_enabled = true
 
 [node name="Game" type="Node2D" unique_id=422405906]
 
-[node name="Map" parent="." unique_id=640816767 node_paths=PackedStringArray("world") instance=ExtResource("1_uwrxv")]
+[node name="Map" parent="." unique_id=640816767 node_paths=PackedStringArray("world", "player") instance=ExtResource("1_uwrxv")]
 world = NodePath("../World")
+player = NodePath("../World/Player")
 
 [node name="World" type="Node2D" parent="." unique_id=1250930260]
 

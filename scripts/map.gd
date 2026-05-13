@@ -1,6 +1,7 @@
 extends Node2D
 
 @export var world: Node2D
+@export var player: Node2D
 
 const MAP_WIDTH: int = 100
 const MAP_HEIGHT: int = 100
@@ -9,8 +10,13 @@ const TILE_STEP: int = 64
 
 var noise: FastNoiseLite = FastNoiseLite.new()
 
-var tile_scene: PackedScene = preload("res://scenes/tiles/tile.tscn")
-var monster_scene: PackedScene = preload("res://scenes/monster.tscn")
+var tile_scene: PackedScene = preload("res://scenes/tiles/space_rock.tscn")
+
+var monsters: Dictionary[String, PackedScene] = {
+	"ground_monster": preload("res://scenes/monsters/ground_monster.tscn"),
+	"air_monster": preload("res://scenes/monsters/air_monster.tscn"),
+	"star_monster": preload("res://scenes/monsters/star_monster.tscn"),
+}
 
 func _ready() -> void:
 	noise.seed = randi()
@@ -18,7 +24,7 @@ func _ready() -> void:
 	
 	spawn_tile_border()
 	spawn_tiles(tile_scene, MAP_WIDTH, MAP_HEIGHT)
-	spawn_monster(monster_scene, 5, 5, 0, 0)
+	spawn_monster(monsters["star_monster"], 5, 5, 0, 0)
 
 func spawn_tile_border() -> void:
 	for i in range(-1, MAP_WIDTH + 1):
@@ -50,9 +56,10 @@ func spawn_monster(monster: PackedScene, width: int, height: int, x: int, y: int
 	if atts > 1000:
 		print("No available space, cannot spawn monster!")
 	else:
-		while noise.get_noise_2d(pos.x, pos.y + 1) <= NOISE_THRESHOLD:
-			pos.y += 1
+		#while noise.get_noise_2d(pos.x, pos.y + 1) <= NOISE_THRESHOLD:
+			#pos.y += 1
 		var m: Node2D = monster.instantiate()
 		m.position = pos * TILE_STEP
 		m.world = world
+		m.player = player
 		world.add_child(m)

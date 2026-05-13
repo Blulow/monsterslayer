@@ -1,0 +1,40 @@
+[gd_scene format=3 uid="uid://ihtjaaepfq0x"]
+
+[ext_resource type="Texture2D" uid="uid://j11f3cylyun5" path="res://assets/images/monsters/air_monster.png" id="1_q8hv0"]
+[ext_resource type="Script" uid="uid://cn2h4snv3ud5f" path="res://scripts/monsters/air_monster.gd" id="1_uch52"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_uch52"]
+atlas = ExtResource("1_q8hv0")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_q33df"]
+atlas = ExtResource("1_q8hv0")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_t7p3l"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_uch52")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_q33df")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_q8hv0"]
+radius = 27.018513
+
+[node name="AirMonster" type="CharacterBody2D" unique_id=916366212]
+script = ExtResource("1_uch52")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1733254395]
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_t7p3l")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=162140971]
+shape = SubResource("CircleShape2D_q8hv0")

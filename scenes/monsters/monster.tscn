@@ -1,18 +1,18 @@
 [gd_scene format=3 uid="uid://d1gavntllrwti"]
 
-[ext_resource type="Script" uid="uid://d0m3tgjkqk2lm" path="res://scripts/monster.gd" id="1_uwnm8"]
+[ext_resource type="Script" uid="uid://d0m3tgjkqk2lm" path="res://scripts/monster.gd" id="1_3366s"]
 
-[sub_resource type="Gradient" id="Gradient_0035k"]
+[sub_resource type="Gradient" id="Gradient_3366s"]
 colors = PackedColorArray(0, 0, 1, 1, 0, 0, 1, 1)
 
 [sub_resource type="GradientTexture2D" id="GradientTexture2D_uwnm8"]
-gradient = SubResource("Gradient_0035k")
+gradient = SubResource("Gradient_3366s")
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_0035k"]
 radius = 32.06244
 
-[node name="Monster" type="Area2D" unique_id=700588722]
-script = ExtResource("1_uwnm8")
+[node name="Monster" type="CharacterBody2D" unique_id=1851549754]
+script = ExtResource("1_3366s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1635701975]
 texture = SubResource("GradientTexture2D_uwnm8")

@@ -1,4 +1,4 @@
 extends Bullet
 
 func _ready() -> void:
-	speed = 50.0
+	speed = 100.0

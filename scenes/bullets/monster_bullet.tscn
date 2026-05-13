@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://c8yrdeo0a2o8u"]
+
+[ext_resource type="Script" uid="uid://dvqf4wqa5wvh6" path="res://scripts/bullets/monster_bullet.gd" id="1_ookr4"]
+[ext_resource type="Texture2D" uid="uid://f7sp0imytsnq" path="res://assets/images/bullets/monster_bullet_fade.png" id="2_ookr4"]
+[ext_resource type="Texture2D" uid="uid://s5vduw1buqx7" path="res://assets/images/bullets/monster_bullet.png" id="3_d2rbu"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6f8f5"]
+atlas = ExtResource("2_ookr4")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ecyqh"]
+atlas = ExtResource("2_ookr4")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w0mj8"]
+atlas = ExtResource("2_ookr4")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_akjj5"]
+atlas = ExtResource("3_d2rbu")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_pxdjq"]
+atlas = ExtResource("3_d2rbu")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_5icis"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6f8f5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ecyqh")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w0mj8")
+}],
+"loop": false,
+"name": &"fade",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_akjj5")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_pxdjq")
+}],
+"loop": true,
+"name": &"new_animation",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_onlmo"]
+radius = 4.0
+
+[node name="MonsterBullet" type="Area2D" unique_id=1610458477]
+modulate = Color(1.5561339, 1.5561339, 1.5561339, 1)
+script = ExtResource("1_ookr4")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=531969781]
+sprite_frames = SubResource("SpriteFrames_5icis")
+animation = &"fade"
+autoplay = "new_animation"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=294102618]
+shape = SubResource("CircleShape2D_onlmo")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

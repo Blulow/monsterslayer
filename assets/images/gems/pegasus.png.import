@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://boyf7gy5y67qo"
-path="res://.godot/imported/bullet_fade.png-2dcf2036fdd564b3fe2bdcbc2279ac07.ctex"
+uid="uid://cenrit28t03lo"
+path="res://.godot/imported/pegasus.png-2270ba93b85fbe4713289fc1c7480408.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/images/bullet/bullet_fade.png"
-dest_files=["res://.godot/imported/bullet_fade.png-2dcf2036fdd564b3fe2bdcbc2279ac07.ctex"]
+source_file="res://assets/images/gems/pegasus.png"
+dest_files=["res://.godot/imported/pegasus.png-2270ba93b85fbe4713289fc1c7480408.ctex"]
 
 [params]
 

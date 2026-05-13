@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://cpcls1hsdtiw7"]
+
+[ext_resource type="Script" uid="uid://dd20kql3fg2qh" path="res://scripts/monsters/ground_monster.gd" id="1_0v1fp"]
+[ext_resource type="Texture2D" uid="uid://1xda0a0uhei8" path="res://assets/images/monsters/ground_monster.png" id="1_kboh5"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0v1fp"]
+atlas = ExtResource("1_kboh5")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_kp0tj"]
+atlas = ExtResource("1_kboh5")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_4w3wc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_0v1fp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_kp0tj")
+}],
+"loop": true,
+"name": &"default",
+"speed": 2.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_caex4"]
+radius = 13.0
+
+[node name="GroundMonster" type="CharacterBody2D" unique_id=371300641]
+script = ExtResource("1_0v1fp")
+
+[node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=720528482]
+position = Vector2(0, -6)
+scale = Vector2(2, 2)
+sprite_frames = SubResource("SpriteFrames_4w3wc")
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1442813850]
+scale = Vector2(2, 2)
+shape = SubResource("CircleShape2D_caex4")
+
+[node name="GroundCheck" type="RayCast2D" parent="." unique_id=1466492439]
+position = Vector2(33, 0)
+target_position = Vector2(0, 192)
+
+[node name="StairCheck" type="RayCast2D" parent="." unique_id=875928102]
+position = Vector2(0, -64)
+target_position = Vector2(30, 0)
+
+[node name="WallCheck" type="RayCast2D" parent="." unique_id=1775915667]
+target_position = Vector2(30, 0)

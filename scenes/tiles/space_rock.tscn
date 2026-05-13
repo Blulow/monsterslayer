@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://dwjv8yybkj6g3"]
+
+[ext_resource type="Texture2D" uid="uid://bj4eiri2dn0dq" path="res://assets/images/tiles/space_rock.png" id="1_c3xf2"]
+[ext_resource type="Script" uid="uid://dp1fxakl1jnm1" path="res://scripts/tiles/space_rock.gd" id="1_fegom"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l7qa3"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fegom"]
+size = Vector2(64, 64)
+
+[node name="SpaceRock" type="StaticBody2D" unique_id=330565173 groups=["tile"]]
+collision_layer = 3
+script = ExtResource("1_fegom")
+
+[node name="Tile" type="Sprite2D" parent="." unique_id=950422260]
+scale = Vector2(2, 2)
+texture = ExtResource("1_c3xf2")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1749107386]
+shape = SubResource("RectangleShape2D_l7qa3")
+
+[node name="MouseDetector" type="Area2D" parent="." unique_id=488296360]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouseDetector" unique_id=141586648]
+shape = SubResource("RectangleShape2D_fegom")

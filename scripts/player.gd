@@ -22,7 +22,7 @@ var moving: bool = false
 var jumping: bool = false
 var left: bool = false
 
-var bullet_scene: PackedScene = preload("res://scenes/player_bullet.tscn")
+var bullet_scene: PackedScene = preload("res://scenes/bullets/player_bullet.tscn")
 var shoot_timer: float = 0.0
 
 func _process(delta: float) -> void:
@@ -52,7 +52,7 @@ func _process(delta: float) -> void:
 func _physics_process(delta: float) -> void:
 	if not is_on_floor() and not is_on_wall():
 		coyote_timer += delta
-		velocity += Vector2.ONE * GRAVITY * delta
+		velocity.y += GRAVITY * delta
 		jumping = true
 	else:
 		jumped = false
@@ -77,7 +77,7 @@ func _physics_process(delta: float) -> void:
 	var direction: float = Input.get_axis("left", "right")
 	if direction:
 		velocity.x = direction * SPEED
-		left = true if velocity.x < 0 else false
+		left = velocity.x < 0
 		sprite.flip_h = left
 		hand.flip_h = left
 		hand.offset.x = -6 if left else 6
