@@ -2,6 +2,7 @@ extends Node2D
 
 @export var world: Node2D
 @export var player: Node2D
+@export var inventory: Control
 
 const MAP_WIDTH: int = 64
 const MAP_HEIGHT: int = 64
@@ -126,6 +127,7 @@ func spawn_tile(tile: Node2D, pos: Vector2) -> void:
 	world.add_child(tile)
 	tile.position = pos
 	tile.world = world
+	tile.inventory = inventory
 
 func unload_tile(tile: Node2D) -> void:
 	tile.queue_free()

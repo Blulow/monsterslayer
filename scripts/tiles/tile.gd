@@ -2,6 +2,7 @@ extends StaticBody2D
 class_name Tile
 
 @export var world: Node2D
+@export var inventory: Control
 @export var break_time: float = 1.0
 @export var pickable_scene: PackedScene = preload("res://scenes/pickables/pickable.tscn")
 
@@ -42,6 +43,7 @@ func _process(delta: float) -> void:
 func spawn_pickable(_pickable_scene: PackedScene):
 	var pickable: Node2D = _pickable_scene.instantiate()
 	pickable.position = position
+	pickable.inventory = inventory
 	world.add_child(pickable)
 
 func _on_mouse_detector_input_event(viewport: Node, event: InputEvent, shape_idx: int) -> void:

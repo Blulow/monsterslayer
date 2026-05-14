@@ -1,0 +1,43 @@
+[gd_scene format=3 uid="uid://8bipedqkbque"]
+
+[ext_resource type="Script" uid="uid://cwdbgp0vspopt" path="res://scripts/inventory.gd" id="1_hj2ta"]
+[ext_resource type="Texture2D" uid="uid://85kf6y4awx3n" path="res://assets/images/dialogue_box.png" id="2_ty45s"]
+
+[node name="Inventory" type="Control" unique_id=1070499846]
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_hj2ta")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=2065727231]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 1212.0
+offset_top = 132.0
+offset_right = 1302.25
+offset_bottom = 269.5
+grow_horizontal = 2
+grow_vertical = 2
+scale = Vector2(4, 4)
+texture = ExtResource("2_ty45s")
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="ScrollContainer" type="ScrollContainer" parent="NinePatchRect" unique_id=1584101143]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -39.875015
+offset_top = 4.2700024
+offset_right = 39.875
+offset_bottom = 132.5
+grow_horizontal = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="NinePatchRect/ScrollContainer" unique_id=1760453902]
+layout_mode = 2
