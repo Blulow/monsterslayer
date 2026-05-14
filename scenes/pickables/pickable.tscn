@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://l1jglvwyg5fv"]
+
+[ext_resource type="Script" uid="uid://bfo77lpal78qx" path="res://scripts/pickables/pickable.gd" id="1_mfran"]
+
+[sub_resource type="Gradient" id="Gradient_mfran"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_70tjp"]
+gradient = SubResource("Gradient_mfran")
+width = 32
+height = 32
+
+[sub_resource type="Gradient" id="Gradient_a7lbw"]
+colors = PackedColorArray(1, 1, 1, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_mfran"]
+gradient = SubResource("Gradient_a7lbw")
+width = 32
+height = 32
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_70tjp"]
+radius = 16.0
+
+[node name="Pickable" type="Area2D" unique_id=948797265]
+script = ExtResource("1_mfran")
+texture = SubResource("GradientTexture2D_70tjp")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1615351340]
+texture = SubResource("GradientTexture2D_mfran")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=130655643]
+shape = SubResource("CircleShape2D_70tjp")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -23,6 +23,7 @@ window/size/viewport_height=900
 
 tile=""
 entity=""
+player=""
 
 [input]
 

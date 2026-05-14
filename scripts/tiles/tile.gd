@@ -3,6 +3,7 @@ class_name Tile
 
 @export var world: Node2D
 @export var break_time: float = 1.0
+@export var pickable_scene: PackedScene = preload("res://scenes/pickables/pickable.tscn")
 
 @onready var tile_break = $TileBreak
 
@@ -13,15 +14,13 @@ var hover: bool = false
 var break_timer: float = 0.0
 var broken: bool = false
 
-#var pickable_scene: PackedScene = preload()
-
 func _ready() -> void:
 	tile_break.speed_scale = 1 / break_time
 	tile_break.visible = false
 
 func _process(delta: float) -> void:
 	if broken:
-		#spawn_pickable()
+		spawn_pickable(pickable_scene)
 		queue_free()
 		return
 	

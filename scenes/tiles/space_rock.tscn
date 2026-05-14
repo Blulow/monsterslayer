@@ -1,7 +1,8 @@
 [gd_scene format=3 uid="uid://dwjv8yybkj6g3"]
 
+[ext_resource type="Script" uid="uid://skhidvjfflls" path="res://scripts/tiles/tile.gd" id="1_1qjbi"]
 [ext_resource type="Texture2D" uid="uid://bj4eiri2dn0dq" path="res://assets/images/tiles/space_rock.png" id="1_c3xf2"]
-[ext_resource type="Script" uid="uid://dp1fxakl1jnm1" path="res://scripts/tiles/space_rock.gd" id="1_fegom"]
+[ext_resource type="PackedScene" uid="uid://eil5vo5n1lq4" path="res://scenes/pickables/space_rock_pickable.tscn" id="2_5te68"]
 [ext_resource type="PackedScene" uid="uid://o7y05aeueosr" path="res://scenes/tiles/tile_break.tscn" id="3_1qjbi"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_l7qa3"]
@@ -12,8 +13,9 @@ size = Vector2(64, 64)
 
 [node name="SpaceRock" type="StaticBody2D" unique_id=330565173 groups=["tile"]]
 collision_layer = 3
-script = ExtResource("1_fegom")
+script = ExtResource("1_1qjbi")
 break_time = 3.0
+pickable_scene = ExtResource("2_5te68")
 
 [node name="Tile" type="Sprite2D" parent="." unique_id=950422260]
 scale = Vector2(2, 2)
