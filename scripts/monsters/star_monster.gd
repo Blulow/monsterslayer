@@ -46,3 +46,7 @@ func get_spawn_axis_and_dir() -> Array:
 	
 	return [axis, min_dist, max_dist, dir]
 	
+func get_data() -> Dictionary:
+	save_data("world", "player", "position", "rotation", "shoot_timer")
+	return data
+	

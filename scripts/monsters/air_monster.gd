@@ -35,3 +35,7 @@ func move(delta: float) -> void:
 		first_collided = true
 		rot_dir = -1.0 if randf() > 0.5 else 1.0
 		velocity = velocity.bounce(collision.get_normal())
+
+func get_data() -> Dictionary:
+	save_data("world", "player", "position", "rotation", "shoot_timer", "rot_dir", "first_collided")
+	return data

@@ -4,8 +4,36 @@ class_name Monster
 @export var world: Node2D
 @export var player: Node2D
 
+var id: String = generate_uuid()
+var data: Dictionary[String, Variant] = {}
+
+func _ready() -> void:
+	add_to_group("entity")
+
 func _physics_process(delta: float) -> void:
 	move(delta)
 
 func move(delta: float) -> void:
 	pass
+
+func generate_uuid() -> String:
+	var rng = RandomNumberGenerator.new()
+	rng.randomize()
+	var id = ""
+	for i in range(16):
+		id += "%02x" % rng.randi_range(0, 255)
+	return id
+
+func save_data(..._data: Array) -> void:
+	for i: String in _data:
+		if i in self:
+			data[i] = get(i)
+
+func get_data() -> Dictionary:
+	return data
+
+func load_data(_data: Dictionary) -> void:
+	for i: String in _data:
+		data[i] = _data[i]
+		if i in self:
+			set(i, _data[i])

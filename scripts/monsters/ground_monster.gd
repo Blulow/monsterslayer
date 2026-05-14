@@ -50,7 +50,6 @@ func move(delta: float) -> void:
 		if move_timer < move_cooldown:
 			move_timer += delta
 			dir = 0.0
-			print(move_timer)
 		else:
 			move_dist = randf_range(3, 7) * 64
 			last_pos = position
@@ -79,3 +78,8 @@ func move(delta: float) -> void:
 		moving = false
 	
 	move_and_slide()
+
+func get_data() -> Dictionary:
+	save_data("world", "player", "position", "rotation", "shoot_timer",
+	"move_cooldown", "move_timer", "moving", "dir", "last_pos", "left")
+	return data

@@ -20,6 +20,7 @@ var monsters: Dictionary[String, PackedScene] = {
 var noise: FastNoiseLite = FastNoiseLite.new()
 var map: Array
 var loaded_chunks: Dictionary = {}
+var unloaded_entities: Dictionary = {}
 
 func _ready() -> void:
 	noise.seed = randi()
@@ -29,7 +30,7 @@ func _ready() -> void:
 	
 	spawn_tile_border()
 	#spawn_tiles(tile_scene, MAP_WIDTH, MAP_HEIGHT)
-	spawn_monster(monsters["star_monster"], 5, 5, 0, 0)
+	spawn_monster(monsters["star_monster"], 5, 5, 20, 20)
 
 func _process(delta: float) -> void:
 	for y in range(MAP_HEIGHT / CHUNK_SIZE):
@@ -42,6 +43,19 @@ func _process(delta: float) -> void:
 			else:
 				if loaded_chunks.has(chunk_pos):
 					unload_chunk(chunk_pos)
+	
+	var viewport: Rect2 = Rect2(player.position - get_viewport_rect().size / 2, get_viewport_rect().size)
+	for entity: Node2D in world.get_children():
+		if entity.is_in_group("entity"):
+			if not viewport.has_point(entity.position):
+				if not unloaded_entities.has(entity.id):
+					unloaded_entities[entity.id] = get_entity_data(entity)
+					entity.queue_free()
+
+	for id: String in unloaded_entities:
+		if viewport.has_point(unloaded_entities[id]["data"]["position"]):
+			load_entity_from_data(unloaded_entities[id])
+			unloaded_entities.erase(id)
 
 func generate_map() -> Array:
 	var map: Array
@@ -114,6 +128,33 @@ func spawn_tile(tile: Node2D, pos: Vector2) -> void:
 
 func unload_tile(tile: Node2D) -> void:
 	tile.queue_free()
+
+func get_entity_data(entity: Node2D) -> Dictionary:
+	var entity_data: Dictionary
+
+	var entity_scene: PackedScene = get_packed_scene_from_node(entity)
+	entity_data["scene"] = entity_scene
+	entity_data["data"] = entity.get_data()
+	
+	return entity_data
+
+func load_entity_from_data(data: Dictionary):
+	var entity_scene: PackedScene = data["scene"]
+	var entity: Node2D = entity_scene.instantiate()
+	if entity.has_method("load_data"):
+		entity.load_data(data["data"])
+	world.add_child(entity)
+
+func get_packed_scene_from_node(root_node: Node) -> PackedScene:
+	for child in root_node.get_children():
+		child.owner = root_node
+		
+	var new_scene = PackedScene.new()
+	var result = new_scene.pack(root_node)
+	
+	if result == OK:
+		return new_scene
+	return null
 
 func spawn_monster(monster: PackedScene, width: int, height: int, x: int, y: int) -> void:
 	var pos: Vector2 = Vector2(randi_range(x, width), randi_range(y, height))

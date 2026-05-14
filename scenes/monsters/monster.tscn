@@ -11,7 +11,7 @@ gradient = SubResource("Gradient_3366s")
 [sub_resource type="CircleShape2D" id="CircleShape2D_0035k"]
 radius = 32.06244
 
-[node name="Monster" type="CharacterBody2D" unique_id=1851549754]
+[node name="Monster" type="CharacterBody2D" unique_id=1851549754 groups=["entity"]]
 script = ExtResource("1_3366s")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1635701975]
@@ -19,3 +19,7 @@ texture = SubResource("GradientTexture2D_uwnm8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1582239466]
 shape = SubResource("CircleShape2D_0035k")
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=619284075]
+visible = false
+rect = Rect2(-62, -62, 124, 124)
