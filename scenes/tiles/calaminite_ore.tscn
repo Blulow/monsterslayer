@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://dcgo12ymgpnfg"]
+
+[ext_resource type="Script" uid="uid://skhidvjfflls" path="res://scripts/tiles/tile.gd" id="1_72lu1"]
+[ext_resource type="PackedScene" uid="uid://qi8q2yyjcuex" path="res://scenes/pickables/calaminite_pickable.tscn" id="2_72lu1"]
+[ext_resource type="Texture2D" uid="uid://d2ixj8eyba8g3" path="res://assets/images/tiles/calaminite_ore.png" id="3_72lu1"]
+[ext_resource type="PackedScene" uid="uid://o7y05aeueosr" path="res://scenes/tiles/tile_break.tscn" id="4_e6v0x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l7qa3"]
+size = Vector2(64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_fegom"]
+size = Vector2(64, 64)
+
+[node name="CalaminiteOre" type="StaticBody2D" unique_id=330565173 groups=["tile"]]
+collision_layer = 3
+script = ExtResource("1_72lu1")
+break_time = 5.0
+pickable_scene = ExtResource("2_72lu1")
+
+[node name="Tile" type="Sprite2D" parent="." unique_id=950422260]
+scale = Vector2(2, 2)
+texture = ExtResource("3_72lu1")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1749107386]
+shape = SubResource("RectangleShape2D_l7qa3")
+
+[node name="MouseDetector" type="Area2D" parent="." unique_id=488296360]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MouseDetector" unique_id=141586648]
+shape = SubResource("RectangleShape2D_fegom")
+
+[node name="TileBreak" parent="." unique_id=470146277 instance=ExtResource("4_e6v0x")]
+visible = false
+scale = Vector2(2, 2)
+
+[connection signal="input_event" from="MouseDetector" to="." method="_on_mouse_detector_input_event"]
+[connection signal="mouse_entered" from="MouseDetector" to="." method="_on_mouse_detector_mouse_entered"]
+[connection signal="mouse_exited" from="MouseDetector" to="." method="_on_mouse_detector_mouse_exited"]

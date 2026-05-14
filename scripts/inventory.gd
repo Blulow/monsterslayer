@@ -24,5 +24,6 @@ func add_item(_name: String, texture: Texture2D) -> void:
 		inventory[_name] = [texture, 1]
 		var item_ui: Control = item_ui_scene.instantiate()
 		item_ui.set_item_name(_name)
+		item_ui.set_texture(texture)
 		container.add_child(item_ui)
 		item_ui.size.x = container.size.x

@@ -11,7 +11,12 @@ const TILE_SIZE: int = 64
 const CHUNK_SIZE: int = 16
 const CHUNK_LOAD_DISTANCE: float = CHUNK_SIZE * TILE_SIZE * 2
 
-var tile_scene: PackedScene = preload("res://scenes/tiles/space_rock.tscn")
+var tile_scene: PackedScene = preload("res://scenes/tiles/calaminite_ore.tscn")
+var ores: Dictionary[String, PackedScene] = {
+	"calaminite_ore": preload("res://scenes/tiles/calaminite_ore.tscn"),
+	"tenmanite_ore": preload("res://scenes/tiles/tenmanite_ore.tscn"),
+	"chair_ore": preload("res://scenes/tiles/chair_ore.tscn"),
+}
 var monsters: Dictionary[String, PackedScene] = {
 	"ground_monster": preload("res://scenes/monsters/ground_monster.tscn"),
 	"air_monster": preload("res://scenes/monsters/air_monster.tscn"),

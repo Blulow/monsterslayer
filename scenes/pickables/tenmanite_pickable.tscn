@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://fqgf2f3lk8ns"]
+
+[ext_resource type="Script" uid="uid://bfo77lpal78qx" path="res://scripts/pickables/pickable.gd" id="1_cqhsi"]
+[ext_resource type="Texture2D" uid="uid://cenrit28t03lo" path="res://assets/images/gems/pegasus.png" id="2_heifr"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_70tjp"]
+radius = 16.0
+
+[node name="TenmanitePickable" type="Area2D" unique_id=948797265]
+script = ExtResource("1_cqhsi")
+texture = ExtResource("2_heifr")
+item_name = "Tenmanite"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1615351340]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=130655643]
+shape = SubResource("CircleShape2D_70tjp")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
