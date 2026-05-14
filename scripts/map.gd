@@ -125,6 +125,7 @@ func get_tile(tile: PackedScene) -> Node2D:
 func spawn_tile(tile: Node2D, pos: Vector2) -> void:
 	world.add_child(tile)
 	tile.position = pos
+	tile.world = world
 
 func unload_tile(tile: Node2D) -> void:
 	tile.queue_free()

@@ -1,0 +1,46 @@
+[gd_scene format=3 uid="uid://o7y05aeueosr"]
+
+[ext_resource type="Texture2D" uid="uid://wtff2eunhuau" path="res://assets/images/tiles/tile_crack.png" id="1_1te6b"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8xurq"]
+atlas = ExtResource("1_1te6b")
+region = Rect2(0, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fsnk2"]
+atlas = ExtResource("1_1te6b")
+region = Rect2(32, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_f67al"]
+atlas = ExtResource("1_1te6b")
+region = Rect2(64, 0, 32, 32)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xqfvg"]
+atlas = ExtResource("1_1te6b")
+region = Rect2(96, 0, 32, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_airs2"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8xurq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fsnk2")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_f67al")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xqfvg")
+}],
+"loop": false,
+"name": &"default",
+"speed": 4.0
+}]
+
+[node name="TileBreak" type="AnimatedSprite2D" unique_id=470146277]
+modulate = Color(0.40069774, 0.40069774, 0.40069768, 0.7647059)
+sprite_frames = SubResource("SpriteFrames_airs2")
+autoplay = "default"
+frame = 3
+frame_progress = 0.15808159
