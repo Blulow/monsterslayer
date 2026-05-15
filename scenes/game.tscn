@@ -2,18 +2,17 @@
 
 [ext_resource type="PackedScene" uid="uid://s8b45ygtpccw" path="res://scenes/map.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://bl7b16g8ttnby" path="res://scenes/player.tscn" id="1_yqjtg"]
+[ext_resource type="Script" uid="uid://bayr34hurnvwn" path="res://scripts/ui.gd" id="3_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://8bipedqkbque" path="res://scenes/inventory_ui.tscn" id="3_lnu2h"]
-[ext_resource type="PackedScene" uid="uid://dscgu7ttd8b4c" path="res://scenes/mission_manager.tscn" id="4_lbhrr"]
 
 [sub_resource type="Environment" id="Environment_yqjtg"]
 glow_enabled = true
 
 [node name="Game" type="Node2D" unique_id=422405906]
 
-[node name="Map" parent="." unique_id=640816767 node_paths=PackedStringArray("world", "player", "mission_manager") instance=ExtResource("1_uwrxv")]
+[node name="Map" parent="." unique_id=640816767 node_paths=PackedStringArray("world", "player") instance=ExtResource("1_uwrxv")]
 world = NodePath("../World")
 player = NodePath("../World/Player")
-mission_manager = NodePath("../MissionManager")
 
 [node name="World" type="Node2D" parent="." unique_id=1250930260]
 
@@ -27,9 +26,8 @@ health_label = NodePath("../../CanvasLayer/Health")
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=270816839]
 environment = SubResource("Environment_yqjtg")
 
-[node name="MissionManager" parent="." unique_id=951543158 instance=ExtResource("4_lbhrr")]
-
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1757321818]
+script = ExtResource("3_lbhrr")
 
 [node name="InventoryUI" parent="CanvasLayer" unique_id=1070499846 instance=ExtResource("3_lnu2h")]
 
@@ -40,4 +38,14 @@ anchor_right = 1.0
 offset_left = -40.0
 offset_bottom = 23.0
 grow_horizontal = 0
-text = "Health: "
+text = "Health: 9999"
+
+[node name="Time" type="Label" parent="CanvasLayer" unique_id=1859606222]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -102.0
+offset_top = 22.0
+offset_bottom = 45.0
+grow_horizontal = 0
+text = "Elapsed Time: 9999"

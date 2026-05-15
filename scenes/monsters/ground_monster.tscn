@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dd20kql3fg2qh" path="res://scripts/monsters/ground_monster.gd" id="1_0v1fp"]
 [ext_resource type="Texture2D" uid="uid://1xda0a0uhei8" path="res://assets/images/monsters/ground_monster.png" id="1_kboh5"]
+[ext_resource type="PackedScene" uid="uid://blicv0e7423os" path="res://scenes/pickables/ground_monster_piece_pickable.tscn" id="2_kp0tj"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_0v1fp"]
 atlas = ExtResource("1_kboh5")
@@ -33,6 +34,9 @@ radius = 32.06244
 
 [node name="GroundMonster" type="CharacterBody2D" unique_id=371300641]
 script = ExtResource("1_0v1fp")
+health = 10.0
+damage = 10.0
+monster_piece_scene = ExtResource("2_kp0tj")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=720528482]
 position = Vector2(0, -6)

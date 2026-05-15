@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://c8yrdeo0a2o8u"]
 
-[ext_resource type="Script" uid="uid://dvqf4wqa5wvh6" path="res://scripts/bullets/monster_bullet.gd" id="1_ookr4"]
+[ext_resource type="Script" uid="uid://cyrt5r5msjm38" path="res://scripts/bullets/bullet.gd" id="1_ookr4"]
 [ext_resource type="Texture2D" uid="uid://f7sp0imytsnq" path="res://assets/images/bullets/monster_bullet_fade.png" id="2_ookr4"]
 [ext_resource type="Texture2D" uid="uid://s5vduw1buqx7" path="res://assets/images/bullets/monster_bullet.png" id="3_d2rbu"]
 
@@ -58,6 +58,7 @@ radius = 4.0
 [node name="MonsterBullet" type="Area2D" unique_id=1610458477]
 modulate = Color(1.5561339, 1.5561339, 1.5561339, 1)
 script = ExtResource("1_ookr4")
+speed = 100.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=531969781]
 sprite_frames = SubResource("SpriteFrames_5icis")

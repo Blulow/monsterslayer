@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://j11f3cylyun5" path="res://assets/images/monsters/air_monster.png" id="1_q8hv0"]
 [ext_resource type="Script" uid="uid://cn2h4snv3ud5f" path="res://scripts/monsters/air_monster.gd" id="1_uch52"]
+[ext_resource type="PackedScene" uid="uid://u55hw01kgkg1" path="res://scenes/pickables/air_monster_piece_pickable.tscn" id="2_q33df"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_uch52"]
 atlas = ExtResource("1_q8hv0")
@@ -33,6 +34,9 @@ radius = 32.06244
 
 [node name="AirMonster" type="CharacterBody2D" unique_id=916366212]
 script = ExtResource("1_uch52")
+health = 5.0
+damage = 5.0
+monster_piece_scene = ExtResource("2_q33df")
 
 [node name="Sprite2D" type="AnimatedSprite2D" parent="." unique_id=1733254395]
 scale = Vector2(2, 2)

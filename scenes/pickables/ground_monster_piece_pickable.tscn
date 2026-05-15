@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://blicv0e7423os"]
+
+[ext_resource type="Script" uid="uid://bfo77lpal78qx" path="res://scripts/pickables/pickable.gd" id="1_h6cd6"]
+[ext_resource type="Texture2D" uid="uid://ciykilojwkkmf" path="res://assets/images/monster_pieces/ground_monster_piece.png" id="2_h6cd6"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_70tjp"]
+radius = 16.0
+
+[node name="GroundMonsterPiecePickable" type="Area2D" unique_id=948797265]
+script = ExtResource("1_h6cd6")
+texture = ExtResource("2_h6cd6")
+item_name = "Ground Monster Piece"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1615351340]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=130655643]
+shape = SubResource("CircleShape2D_70tjp")
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://ctmslmh020mqm"]
 
 [ext_resource type="Script" uid="uid://cifq87wkcwaeh" path="res://scripts/monsters/star_monster.gd" id="1_u5k6p"]
+[ext_resource type="PackedScene" uid="uid://c62a8vtvgi1ni" path="res://scenes/pickables/star_monster_piece_pickable.tscn" id="2_1mx7f"]
 [ext_resource type="Texture2D" uid="uid://dj2cpmedghjkq" path="res://assets/images/monsters/star_monster.png" id="2_m0g0e"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_u5k6p"]
@@ -11,6 +12,9 @@ radius = 32.06244
 
 [node name="StarMonster" type="CharacterBody2D" unique_id=1580042595]
 script = ExtResource("1_u5k6p")
+health = 10.0
+damage = 10.0
+monster_piece_scene = ExtResource("2_1mx7f")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1417836928]
 scale = Vector2(2, 2)

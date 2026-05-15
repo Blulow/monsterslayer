@@ -11,4 +11,5 @@ func _on_body_entered(body: Node2D) -> void:
 		first_time = false 
 		return
 		
-	print(MissionManager.check_mission())
+	if GameData.current_mission_id:
+		print(MissionManager.check_mission())

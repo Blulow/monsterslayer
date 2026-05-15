@@ -2,8 +2,9 @@ extends Area2D
 class_name Bullet
 
 const IMPACT_FORCE: float = 1000.0
+const PLAYER_IMPACT_FORCE: float = 100.0
 
-var speed: float
+@export var speed: float
 var direction: Vector2
 
 var id: String = generate_uuid()
@@ -21,6 +22,10 @@ func _on_body_entered(body: Node2D) -> void:
 	elif body.is_in_group("player") and not self.is_in_group("player_bullet"):
 		body.hit(1)
 		body.velocity += direction * IMPACT_FORCE
+		fade()
+	elif self.is_in_group("player_bullet") and body.is_in_group("monster"):
+		body.hit(1)
+		body.velocity = direction * PLAYER_IMPACT_FORCE
 		fade()
 
 func fade() -> void:

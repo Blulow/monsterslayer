@@ -30,9 +30,6 @@ var shoot_timer: float = 0.0
 
 var bonk: bool = false
 
-func _ready() -> void:
-	health_label.text = "Health: " + str(GameData.health)
-
 func _process(delta: float) -> void:
 	var relVec = get_global_mouse_position() - hand.global_position
 	hand.rotation = atan2(relVec.y, relVec.x) + (PI if left else 0)
@@ -119,4 +116,4 @@ func _on_push_area_body_exited(body: Node2D) -> void:
 
 func hit(amount: float):
 	GameData.health -= amount
-	health_label.text = "Health: " + str(GameData.health)
+	health_label.text = "Health: " + str(int(GameData.health))

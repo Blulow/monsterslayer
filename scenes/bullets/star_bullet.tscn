@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://82peiwxveuml"]
 
-[ext_resource type="Script" uid="uid://c0nmx1qybh5g" path="res://scripts/bullets/star_bullet.gd" id="1_k8ujo"]
+[ext_resource type="Script" uid="uid://cyrt5r5msjm38" path="res://scripts/bullets/bullet.gd" id="1_dwtvn"]
 [ext_resource type="Texture2D" uid="uid://ctd83xwceexjr" path="res://assets/images/bullets/star_bullet.png" id="2_dwtvn"]
 [ext_resource type="Texture2D" uid="uid://bo72w55wkfd4b" path="res://assets/images/bullets/star_bullet_fade.png" id="3_xbud4"]
 [ext_resource type="Texture2D" uid="uid://bjd63tra51tga" path="res://assets/images/bullets/star_trail.png" id="4_g0et8"]
@@ -80,7 +80,8 @@ animations = [{
 
 [node name="StarBullet" type="Area2D" unique_id=386063537]
 modulate = Color(1.1755697, 1.1755697, 1.1755697, 1)
-script = ExtResource("1_k8ujo")
+script = ExtResource("1_dwtvn")
+speed = 300.0
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1275777343]
 modulate = Color(0.92156863, 0.92156863, 0.92156863, 1)

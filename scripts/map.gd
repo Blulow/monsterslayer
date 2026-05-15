@@ -38,7 +38,9 @@ func _ready() -> void:
 	add_ores_to_map(3, 0.111)
 	add_ores_to_map(4, 0.125)
 	spawn_tile_border()
+	spawn_monster(monsters["ground_monster"], 5, 5, 20, 20)
 	spawn_monster(monsters["air_monster"], 5, 5, 20, 20)
+	spawn_monster(monsters["star_monster"], 5, 5, 20, 20)
 	
 	var flag: Node2D = flag_scene.instantiate()
 	world.add_child(flag)

@@ -33,6 +33,7 @@ player=""
 border_tile=""
 chair=""
 player_bullet=""
+monster=""
 
 [input]
 

@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="Mission" format=3 uid="uid://cd2ttxsf7gha0"]
+
+[ext_resource type="Script" uid="uid://b1ddupshv7jjf" path="res://scripts/missions/mission_condition.gd" id="1_nvq4o"]
+[ext_resource type="Script" uid="uid://32b782q1xywj" path="res://scripts/item.gd" id="2_v8qcn"]
+[ext_resource type="Script" uid="uid://culek8iqqvhgo" path="res://scripts/missions/mission_condition_configs/item_condition_config.gd" id="3_es7tk"]
+[ext_resource type="Script" uid="uid://b8sl68c3h5kia" path="res://scripts/missions/mission.gd" id="4_yfvnn"]
+
+[sub_resource type="Resource" id="Resource_nvq4o"]
+script = ExtResource("2_v8qcn")
+name = "Space Rock"
+count = 10
+metadata/_custom_type_script = "uid://32b782q1xywj"
+
+[sub_resource type="Resource" id="Resource_v8qcn"]
+script = ExtResource("3_es7tk")
+items = Array[ExtResource("2_v8qcn")]([SubResource("Resource_nvq4o")])
+metadata/_custom_type_script = "uid://culek8iqqvhgo"
+
+[sub_resource type="Resource" id="Resource_es7tk"]
+script = ExtResource("1_nvq4o")
+config = SubResource("Resource_v8qcn")
+metadata/_custom_type_script = "uid://b1ddupshv7jjf"
+
+[resource]
+script = ExtResource("4_yfvnn")
+conditions = Array[ExtResource("1_nvq4o")]([SubResource("Resource_es7tk")])
