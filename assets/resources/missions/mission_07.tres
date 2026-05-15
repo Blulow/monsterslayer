@@ -1,0 +1,56 @@
+[gd_resource type="Resource" script_class="Mission" format=3 uid="uid://d2613wq7sb2b4"]
+
+[ext_resource type="Script" uid="uid://b1ddupshv7jjf" path="res://scripts/missions/mission_condition.gd" id="1_b77uf"]
+[ext_resource type="Script" uid="uid://32b782q1xywj" path="res://scripts/item.gd" id="2_yo11h"]
+[ext_resource type="Script" uid="uid://culek8iqqvhgo" path="res://scripts/missions/mission_condition_configs/item_condition_config.gd" id="3_weg0k"]
+[ext_resource type="Script" uid="uid://dkel5phw43w3j" path="res://scripts/missions/mission_condition_configs/time_condition_config.gd" id="4_b77uf"]
+[ext_resource type="Script" uid="uid://b8sl68c3h5kia" path="res://scripts/missions/mission.gd" id="5_ye2a2"]
+
+[sub_resource type="Resource" id="Resource_yo11h"]
+script = ExtResource("2_yo11h")
+name = "Ground Monster Piece"
+count = 3
+metadata/_custom_type_script = "uid://32b782q1xywj"
+
+[sub_resource type="Resource" id="Resource_weg0k"]
+script = ExtResource("2_yo11h")
+name = "Air Monster Piece"
+count = 3
+metadata/_custom_type_script = "uid://32b782q1xywj"
+
+[sub_resource type="Resource" id="Resource_fguyp"]
+script = ExtResource("2_yo11h")
+name = "Star Monster Piece"
+count = 3
+metadata/_custom_type_script = "uid://32b782q1xywj"
+
+[sub_resource type="Resource" id="Resource_ye2a2"]
+script = ExtResource("2_yo11h")
+name = "Space Rock"
+count = 20
+metadata/_custom_type_script = "uid://32b782q1xywj"
+
+[sub_resource type="Resource" id="Resource_k0yx4"]
+script = ExtResource("3_weg0k")
+items = Array[ExtResource("2_yo11h")]([SubResource("Resource_yo11h"), SubResource("Resource_weg0k"), SubResource("Resource_fguyp"), SubResource("Resource_ye2a2")])
+metadata/_custom_type_script = "uid://culek8iqqvhgo"
+
+[sub_resource type="Resource" id="Resource_gbumx"]
+script = ExtResource("1_b77uf")
+config = SubResource("Resource_k0yx4")
+metadata/_custom_type_script = "uid://b1ddupshv7jjf"
+
+[sub_resource type="Resource" id="Resource_v2ykr"]
+script = ExtResource("4_b77uf")
+time = 180.0
+metadata/_custom_type_script = "uid://dkel5phw43w3j"
+
+[sub_resource type="Resource" id="Resource_swt2q"]
+script = ExtResource("1_b77uf")
+type = 1
+config = SubResource("Resource_v2ykr")
+metadata/_custom_type_script = "uid://b1ddupshv7jjf"
+
+[resource]
+script = ExtResource("5_ye2a2")
+conditions = Array[ExtResource("1_b77uf")]([SubResource("Resource_gbumx"), SubResource("Resource_swt2q")])

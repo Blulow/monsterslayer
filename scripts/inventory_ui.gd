@@ -13,7 +13,6 @@ func _on_inventory_update(inventory: Dictionary) -> void:
 		e.queue_free()
 	
 	for _name in inventory:
-		print(container.get_children())
 		var texture = inventory[_name][0]
 		var count = inventory[_name][1]
 		

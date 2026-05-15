@@ -4,7 +4,8 @@ class_name MissionCondition
 enum MissionConditionType {
 	ITEM,
 	TIME,
-	HEALTH
+	HEALTH,
+	ORDER
 }
 
 @export var type: MissionConditionType
