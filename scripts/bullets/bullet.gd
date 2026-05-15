@@ -1,6 +1,8 @@
 extends Area2D
 class_name Bullet
 
+const IMPACT_FORCE: float = 1000.0
+
 var speed: float
 var direction: Vector2
 
@@ -13,11 +15,12 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	position += direction * speed * delta
 
-func _on_area_entered(area: Area2D) -> void:
-	pass
-
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("tile"):
+		fade()
+	elif body.is_in_group("player") and not self.is_in_group("player_bullet"):
+		body.hit(1)
+		body.velocity += direction * IMPACT_FORCE
 		fade()
 
 func fade() -> void:

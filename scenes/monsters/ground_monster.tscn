@@ -28,6 +28,9 @@ animations = [{
 [sub_resource type="CircleShape2D" id="CircleShape2D_caex4"]
 radius = 13.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_0v1fp"]
+radius = 32.06244
+
 [node name="GroundMonster" type="CharacterBody2D" unique_id=371300641]
 script = ExtResource("1_0v1fp")
 
@@ -51,3 +54,10 @@ target_position = Vector2(30, 0)
 
 [node name="WallCheck" type="RayCast2D" parent="." unique_id=1775915667]
 target_position = Vector2(30, 0)
+
+[node name="Area2D" type="Area2D" parent="." unique_id=146861183]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=293312954]
+shape = SubResource("CircleShape2D_0v1fp")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

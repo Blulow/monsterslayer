@@ -2,29 +2,42 @@
 
 [ext_resource type="PackedScene" uid="uid://s8b45ygtpccw" path="res://scenes/map.tscn" id="1_uwrxv"]
 [ext_resource type="PackedScene" uid="uid://bl7b16g8ttnby" path="res://scenes/player.tscn" id="1_yqjtg"]
-[ext_resource type="PackedScene" uid="uid://8bipedqkbque" path="res://scenes/inventory.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://8bipedqkbque" path="res://scenes/inventory_ui.tscn" id="3_lnu2h"]
+[ext_resource type="PackedScene" uid="uid://dscgu7ttd8b4c" path="res://scenes/mission_manager.tscn" id="4_lbhrr"]
 
 [sub_resource type="Environment" id="Environment_yqjtg"]
 glow_enabled = true
 
 [node name="Game" type="Node2D" unique_id=422405906]
 
-[node name="Map" parent="." unique_id=640816767 node_paths=PackedStringArray("world", "player", "inventory") instance=ExtResource("1_uwrxv")]
+[node name="Map" parent="." unique_id=640816767 node_paths=PackedStringArray("world", "player", "mission_manager") instance=ExtResource("1_uwrxv")]
 world = NodePath("../World")
 player = NodePath("../World/Player")
-inventory = NodePath("../CanvasLayer/Inventory")
+mission_manager = NodePath("../MissionManager")
 
 [node name="World" type="Node2D" parent="." unique_id=1250930260]
 
-[node name="Player" parent="World" unique_id=90927509 node_paths=PackedStringArray("world") instance=ExtResource("1_yqjtg")]
+[node name="Player" parent="World" unique_id=90927509 node_paths=PackedStringArray("world", "health_label") instance=ExtResource("1_yqjtg")]
 scale = Vector2(0.8, 0.8)
 world = NodePath("..")
+health_label = NodePath("../../CanvasLayer/Health")
 
 [node name="Camera2D" type="Camera2D" parent="World/Player" unique_id=1504057567]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=270816839]
 environment = SubResource("Environment_yqjtg")
 
+[node name="MissionManager" parent="." unique_id=951543158 instance=ExtResource("4_lbhrr")]
+
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1757321818]
 
-[node name="Inventory" parent="CanvasLayer" unique_id=1070499846 instance=ExtResource("3_lnu2h")]
+[node name="InventoryUI" parent="CanvasLayer" unique_id=1070499846 instance=ExtResource("3_lnu2h")]
+
+[node name="Health" type="Label" parent="CanvasLayer" unique_id=1549315361]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+text = "Health: "

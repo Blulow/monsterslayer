@@ -14,7 +14,6 @@ size = Vector2(64, 64)
 [node name="SpaceRock" type="StaticBody2D" unique_id=330565173 groups=["tile"]]
 collision_layer = 3
 script = ExtResource("1_1qjbi")
-break_time = 3.0
 pickable_scene = ExtResource("2_5te68")
 
 [node name="Tile" type="Sprite2D" parent="." unique_id=950422260]

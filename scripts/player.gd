@@ -1,16 +1,19 @@
 extends CharacterBody2D
 
 @export var world: Node2D
+@export var health_label: Label
 
 @onready var sprite: AnimatedSprite2D = $Sprite2D
 @onready var hand: Sprite2D = $Hand
 @onready var gun_tip: Node2D = $Hand/GunTip
+@onready var push_area: Area2D = $PushArea
 
 const SPEED: float = 400.0
 const JUMP_VELOCITY: float = -600.0
 const GRAVITY: float = 980
 const COYOTE_TIME: float = 0.2
 const SHOOT_COOLDOWN: float = 0.2
+const PUSH_FORCE: float = 100.0
 
 var coyote_timer: float = 0.0
 var jumped: bool = false
@@ -24,6 +27,11 @@ var left: bool = false
 
 var bullet_scene: PackedScene = preload("res://scenes/bullets/player_bullet.tscn")
 var shoot_timer: float = 0.0
+
+var bonk: bool = false
+
+func _ready() -> void:
+	health_label.text = "Health: " + str(GameData.health)
 
 func _process(delta: float) -> void:
 	var relVec = get_global_mouse_position() - hand.global_position
@@ -88,6 +96,16 @@ func _physics_process(delta: float) -> void:
 		walking = false
 
 	move_and_slide()
+	
+	for body in push_area.get_overlapping_bodies():
+		if body is RigidBody2D and body.is_in_group("chair"):
+			var push_dir: Vector2 = (body.position - position).normalized()
+			var push_angle: float = atan2(push_dir.y, push_dir.x)
+			if push_angle > -PI/2 - PI/8 and push_angle < -PI/2 + PI/8:
+				if not bonk:
+					hit(10)
+					bonk = true
+			body.apply_impulse(push_dir * PUSH_FORCE)
 
 func shoot() -> void:
 	var bullet: Node2D = bullet_scene.instantiate()
@@ -95,3 +113,10 @@ func shoot() -> void:
 	bullet.position = gun_tip.global_position
 	bullet.rotation = hand.rotation + (PI if left else 0)
 	bullet.direction = Vector2.RIGHT.rotated(bullet.rotation)
+
+func _on_push_area_body_exited(body: Node2D) -> void:
+	bonk = false
+
+func hit(amount: float):
+	GameData.health -= amount
+	health_label.text = "Health: " + str(GameData.health)

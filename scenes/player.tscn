@@ -90,8 +90,12 @@ animations = [{
 }]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_tuyoq"]
+radius = 14.5
+height = 62.0
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_fjrip"]
 radius = 20.0
-height = 78.0
+height = 72.0
 
 [node name="Player" type="CharacterBody2D" unique_id=90927509 groups=["player"]]
 z_index = 1
@@ -105,7 +109,7 @@ autoplay = "idle"
 frame_progress = 0.276868
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1775111824]
-position = Vector2(-4, 8)
+position = Vector2(-5.5, 8)
 shape = SubResource("CapsuleShape2D_tuyoq")
 
 [node name="Hand" type="Sprite2D" parent="." unique_id=2059768424]
@@ -115,3 +119,11 @@ offset = Vector2(6, 0.5)
 
 [node name="GunTip" type="Node2D" parent="Hand" unique_id=301840913]
 position = Vector2(13, -0.5)
+
+[node name="PushArea" type="Area2D" parent="." unique_id=562684799]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="PushArea" unique_id=1617107596]
+position = Vector2(-6, 8)
+shape = SubResource("CapsuleShape2D_fjrip")
+
+[connection signal="body_exited" from="PushArea" to="." method="_on_push_area_body_exited"]

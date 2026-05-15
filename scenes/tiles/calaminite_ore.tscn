@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dcgo12ymgpnfg"]
 
-[ext_resource type="Script" uid="uid://skhidvjfflls" path="res://scripts/tiles/tile.gd" id="1_72lu1"]
+[ext_resource type="Script" uid="uid://c8bubdd85jigq" path="res://scripts/tiles/calaminite_ore.gd" id="1_1sqi3"]
 [ext_resource type="PackedScene" uid="uid://qi8q2yyjcuex" path="res://scenes/pickables/calaminite_pickable.tscn" id="2_72lu1"]
 [ext_resource type="Texture2D" uid="uid://d2ixj8eyba8g3" path="res://assets/images/tiles/calaminite_ore.png" id="3_72lu1"]
 [ext_resource type="PackedScene" uid="uid://o7y05aeueosr" path="res://scenes/tiles/tile_break.tscn" id="4_e6v0x"]
@@ -11,9 +11,12 @@ size = Vector2(64, 64)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_fegom"]
 size = Vector2(64, 64)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_72lu1"]
+radius = 128.0
+
 [node name="CalaminiteOre" type="StaticBody2D" unique_id=330565173 groups=["tile"]]
 collision_layer = 3
-script = ExtResource("1_72lu1")
+script = ExtResource("1_1sqi3")
 break_time = 5.0
 pickable_scene = ExtResource("2_72lu1")
 
@@ -33,6 +36,12 @@ shape = SubResource("RectangleShape2D_fegom")
 visible = false
 scale = Vector2(2, 2)
 
+[node name="ExplosionArea" type="Area2D" parent="." unique_id=331886622]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ExplosionArea" unique_id=436045238]
+shape = SubResource("CircleShape2D_72lu1")
+
+[connection signal="broke" from="." to="." method="_on_broke"]
 [connection signal="input_event" from="MouseDetector" to="." method="_on_mouse_detector_input_event"]
 [connection signal="mouse_entered" from="MouseDetector" to="." method="_on_mouse_detector_mouse_entered"]
 [connection signal="mouse_exited" from="MouseDetector" to="." method="_on_mouse_detector_mouse_exited"]

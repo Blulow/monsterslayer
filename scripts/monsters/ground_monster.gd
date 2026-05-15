@@ -21,6 +21,9 @@ var last_pos: Vector2
 var move_dist: float
 var left: bool = false
 
+func _ready() -> void:
+	damage = 10
+
 func _process(delta: float) -> void:
 	if position.distance_to(player.position) > MIN_AGRO_DIST:
 		return

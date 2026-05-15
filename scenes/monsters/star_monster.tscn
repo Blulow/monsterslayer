@@ -6,6 +6,9 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_u5k6p"]
 radius = 16.0
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_m0g0e"]
+radius = 32.06244
+
 [node name="StarMonster" type="CharacterBody2D" unique_id=1580042595]
 script = ExtResource("1_u5k6p")
 
@@ -26,3 +29,10 @@ rotation = 3.1415927
 target_position = Vector2(0, 640)
 collision_mask = 2
 collide_with_areas = true
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1884560333]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=926311661]
+shape = SubResource("CircleShape2D_m0g0e")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

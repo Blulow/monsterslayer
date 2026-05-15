@@ -2,7 +2,7 @@ extends Node2D
 
 @export var world: Node2D
 @export var player: Node2D
-@export var inventory: Control
+@export var mission_manager: Node2D
 
 const MAP_WIDTH: int = 64
 const MAP_HEIGHT: int = 64
@@ -11,7 +11,8 @@ const TILE_SIZE: int = 64
 const CHUNK_SIZE: int = 16
 const CHUNK_LOAD_DISTANCE: float = CHUNK_SIZE * TILE_SIZE * 2
 
-var tile_scene: PackedScene = preload("res://scenes/tiles/calaminite_ore.tscn")
+var flag_scene: PackedScene = preload("res://scenes/flag.tscn")
+var tile_scene: PackedScene = preload("res://scenes/tiles/space_rock.tscn")
 var ores: Dictionary[String, PackedScene] = {
 	"calaminite_ore": preload("res://scenes/tiles/calaminite_ore.tscn"),
 	"tenmanite_ore": preload("res://scenes/tiles/tenmanite_ore.tscn"),
@@ -33,10 +34,16 @@ func _ready() -> void:
 	noise.frequency = 0.1
 	
 	map = generate_map()
-	
+	add_ores_to_map(2, 0.1)
+	add_ores_to_map(3, 0.111)
+	add_ores_to_map(4, 0.125)
 	spawn_tile_border()
-	#spawn_tiles(tile_scene, MAP_WIDTH, MAP_HEIGHT)
-	spawn_monster(monsters["star_monster"], 5, 5, 20, 20)
+	spawn_monster(monsters["air_monster"], 5, 5, 20, 20)
+	
+	var flag: Node2D = flag_scene.instantiate()
+	world.add_child(flag)
+	flag.position = player.position
+	flag.mission_manager = mission_manager
 
 func _process(delta: float) -> void:
 	for y in range(MAP_HEIGHT / CHUNK_SIZE):
@@ -78,22 +85,45 @@ func generate_map_chunk(pos: Vector2) -> Array:
 	var chunk: Array
 	var _tiles: Array
 	for y in range(CHUNK_SIZE):
-		var chunk_row: Array[bool]
+		var chunk_row: Array[int]
 		for x in range(CHUNK_SIZE):
-			chunk_row.append(noise.get_noise_2d(pos.x * CHUNK_SIZE + x, pos.y * CHUNK_SIZE + y) > NOISE_THRESHOLD)
+			var data: int
+			if noise.get_noise_2d(pos.x * CHUNK_SIZE + x, pos.y * CHUNK_SIZE + y) > NOISE_THRESHOLD:
+				data = 1
+			else:
+				data = 0
+			chunk_row.append(data)
 		chunk.append(chunk_row)
 	
 	return chunk
 
+func add_ores_to_map(ore_id: int, rarity: float) -> void:
+	var poses: Array
+	
+	for y in len(map):
+		for x in len(map[y]):
+			for j in len(map[y][x]):
+				for i in len(map[y][x][j]):
+					if map[y][x][j][i] == 1:
+						poses.append([y, x, j, i])
+	poses.shuffle()
+	
+	for pos_i in range(len(poses) * rarity):
+		var y = poses[pos_i][0]
+		var x = poses[pos_i][1]
+		var j = poses[pos_i][2]
+		var i = poses[pos_i][3]
+		map[y][x][j][i] = ore_id
+
 func spawn_tile_border() -> void:
 	for i in range(-1, MAP_WIDTH + 1):
-		spawn_tile(get_tile(tile_scene), Vector2(i, -1) * TILE_SIZE)
+		spawn_tile(get_tile(tile_scene), Vector2(i, -1) * TILE_SIZE, true)
 	for i in range(-1, MAP_WIDTH + 1):
-		spawn_tile(get_tile(tile_scene), Vector2(i, MAP_HEIGHT) * TILE_SIZE)
+		spawn_tile(get_tile(tile_scene), Vector2(i, MAP_HEIGHT) * TILE_SIZE, true)
 	for i in range(0, MAP_HEIGHT):
-		spawn_tile(get_tile(tile_scene), Vector2(-1, i) * TILE_SIZE)
+		spawn_tile(get_tile(tile_scene), Vector2(-1, i) * TILE_SIZE, true)
 	for i in range(0, MAP_HEIGHT):
-		spawn_tile(get_tile(tile_scene), Vector2(MAP_WIDTH, i) * TILE_SIZE)
+		spawn_tile(get_tile(tile_scene), Vector2(MAP_WIDTH, i) * TILE_SIZE, true)
 
 func spawn_chunk(chunk: Array, pos: Vector2) -> void:
 	for y in len(chunk):
@@ -107,11 +137,22 @@ func get_chunk_tiles(chunk: Array) -> Array:
 	for y in len(chunk):
 		var chunk_tiles_row: Array
 		for x in len(chunk[y]):
-			if chunk[y][x]:
-				var tile: Node2D = get_tile(tile_scene)
-				chunk_tiles_row.append(tile)
-			else:
-				chunk_tiles_row.append(null)
+			match chunk[y][x]:
+				0:
+					chunk_tiles_row.append(null)
+				1:
+					var tile: Node2D = get_tile(tile_scene)
+					chunk_tiles_row.append(tile)
+				2:
+					var tile: Node2D = get_tile(ores["calaminite_ore"])
+					chunk_tiles_row.append(tile)
+				3:
+					var tile: Node2D = get_tile(ores["tenmanite_ore"])
+					chunk_tiles_row.append(tile)
+				4:
+					var tile: Node2D = get_tile(ores["chair_ore"])
+					chunk_tiles_row.append(tile)
+					
 		chunk_tiles.append(chunk_tiles_row)
 	
 	return chunk_tiles
@@ -128,11 +169,12 @@ func get_tile(tile: PackedScene) -> Node2D:
 	var t: Node2D = tile.instantiate()
 	return tile.instantiate()
 
-func spawn_tile(tile: Node2D, pos: Vector2) -> void:
+func spawn_tile(tile: Node2D, pos: Vector2, border_tile: bool = false) -> void:
 	world.add_child(tile)
 	tile.position = pos
 	tile.world = world
-	tile.inventory = inventory
+	if border_tile:
+		tile.add_to_group("border_tile")
 
 func unload_tile(tile: Node2D) -> void:
 	tile.queue_free()

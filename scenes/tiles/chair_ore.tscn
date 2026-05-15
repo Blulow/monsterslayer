@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://7ogkcssd1yqo"]
 
-[ext_resource type="Script" uid="uid://skhidvjfflls" path="res://scripts/tiles/tile.gd" id="1_23qs5"]
+[ext_resource type="Script" uid="uid://h4ni381mwqg5" path="res://scripts/tiles/chair_ore.gd" id="1_fwas6"]
 [ext_resource type="PackedScene" uid="uid://enl8wfg26epo" path="res://scenes/pickables/chair_pickable.tscn" id="2_23qs5"]
 [ext_resource type="Texture2D" uid="uid://d3j5sajewexdv" path="res://assets/images/tiles/chair_ore.png" id="3_23qs5"]
 [ext_resource type="PackedScene" uid="uid://o7y05aeueosr" path="res://scenes/tiles/tile_break.tscn" id="4_48yoe"]
@@ -13,7 +13,7 @@ size = Vector2(64, 64)
 
 [node name="ChairOre" type="StaticBody2D" unique_id=330565173 groups=["tile"]]
 collision_layer = 3
-script = ExtResource("1_23qs5")
+script = ExtResource("1_fwas6")
 break_time = 0.1
 pickable_scene = ExtResource("2_23qs5")
 
@@ -33,6 +33,7 @@ shape = SubResource("RectangleShape2D_fegom")
 visible = false
 scale = Vector2(2, 2)
 
+[connection signal="broke" from="." to="." method="_on_broke"]
 [connection signal="input_event" from="MouseDetector" to="." method="_on_mouse_detector_input_event"]
 [connection signal="mouse_entered" from="MouseDetector" to="." method="_on_mouse_detector_mouse_entered"]
 [connection signal="mouse_exited" from="MouseDetector" to="." method="_on_mouse_detector_mouse_exited"]

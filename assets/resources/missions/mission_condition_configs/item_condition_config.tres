@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="ItemConditionConfig" format=3 uid="uid://b4mx1bymqkdjr"]
+
+[ext_resource type="Script" uid="uid://culek8iqqvhgo" path="res://scripts/missions/mission_condition_configs/item_condition_config.gd" id="1_e3ckd"]
+
+[resource]
+script = ExtResource("1_e3ckd")

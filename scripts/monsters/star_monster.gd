@@ -7,6 +7,9 @@ const MIN_AGRO_DIST: float = 800.0
 var bullet_scene: PackedScene = preload("res://scenes/bullets/star_bullet.tscn")
 var shoot_timer: float = 0.0
 
+func _ready() -> void:
+	damage = 10
+
 func _process(delta: float) -> void:
 	if position.distance_to(player.position) > MIN_AGRO_DIST:
 		return

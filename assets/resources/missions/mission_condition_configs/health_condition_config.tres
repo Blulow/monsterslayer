@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="HealthConditionConfig" format=3 uid="uid://engam2cmqcmq"]
+
+[ext_resource type="Script" uid="uid://dxjjl0mhphiop" path="res://scripts/missions/mission_condition_configs/health_condition_config.gd" id="1_eynyv"]
+
+[resource]
+script = ExtResource("1_eynyv")

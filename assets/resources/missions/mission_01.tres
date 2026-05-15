@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="Mission" format=3 uid="uid://uxs5xpua6mha"]
+
+[ext_resource type="Script" uid="uid://b1ddupshv7jjf" path="res://scripts/missions/mission_condition.gd" id="1_744g6"]
+[ext_resource type="Script" uid="uid://b8sl68c3h5kia" path="res://scripts/missions/mission.gd" id="3_teufa"]
+
+[resource]
+script = ExtResource("3_teufa")

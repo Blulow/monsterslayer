@@ -9,6 +9,9 @@ var shoot_timer: float = 0.0
 var rot_dir: float = 1.0
 var first_collided: bool = false
 
+func _ready() -> void:
+	damage = 5
+
 func _process(delta: float) -> void:
 	if shoot_timer < SHOOT_COOLDOWN:
 		shoot_timer += delta

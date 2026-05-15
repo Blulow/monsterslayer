@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://d1gavntllrwti"]
 
-[ext_resource type="Script" uid="uid://d0m3tgjkqk2lm" path="res://scripts/monster.gd" id="1_3366s"]
+[ext_resource type="Script" uid="uid://d0m3tgjkqk2lm" path="res://scripts/monsters/monster.gd" id="1_3366s"]
 
 [sub_resource type="Gradient" id="Gradient_3366s"]
 colors = PackedColorArray(0, 0, 1, 1, 0, 0, 1, 1)
@@ -20,6 +20,9 @@ texture = SubResource("GradientTexture2D_uwnm8")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1582239466]
 shape = SubResource("CircleShape2D_0035k")
 
-[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=619284075]
-visible = false
-rect = Rect2(-62, -62, 124, 124)
+[node name="Area2D" type="Area2D" parent="." unique_id=2037349986]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=312184769]
+shape = SubResource("CircleShape2D_0035k")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

@@ -1,0 +1,6 @@
+[gd_resource type="Resource" script_class="TimeConditionConfig" format=3 uid="uid://g3prxfushhcx"]
+
+[ext_resource type="Script" uid="uid://dkel5phw43w3j" path="res://scripts/missions/mission_condition_configs/time_condition_config.gd" id="1_gqs71"]
+
+[resource]
+script = ExtResource("1_gqs71")

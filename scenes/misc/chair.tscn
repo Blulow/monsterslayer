@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cysn52pxe3qek"]
+
+[ext_resource type="Texture2D" uid="uid://cvberakjf35pa" path="res://assets/images/gems/chair.png" id="1_cdfsq"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jg4p5"]
+size = Vector2(44, 44)
+
+[node name="Chair" type="RigidBody2D" unique_id=345178669 groups=["chair"]]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1973269196]
+scale = Vector2(2, 2)
+texture = ExtResource("1_cdfsq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1190338402]
+position = Vector2(4, 10)
+shape = SubResource("RectangleShape2D_jg4p5")

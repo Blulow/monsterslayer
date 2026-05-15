@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b57r7u006bn2x"]
 
-[ext_resource type="Script" uid="uid://skhidvjfflls" path="res://scripts/tiles/tile.gd" id="1_wfene"]
+[ext_resource type="Script" uid="uid://daw0303jgq2ie" path="res://scripts/tiles/tenmanite_ore.gd" id="1_wfene"]
 [ext_resource type="PackedScene" uid="uid://fqgf2f3lk8ns" path="res://scenes/pickables/tenmanite_pickable.tscn" id="2_wfene"]
 [ext_resource type="Texture2D" uid="uid://drddy4dhwhf4q" path="res://assets/images/tiles/tenmanite_ore.png" id="3_wfene"]
 [ext_resource type="PackedScene" uid="uid://o7y05aeueosr" path="res://scenes/tiles/tile_break.tscn" id="4_fn5bs"]
@@ -32,6 +32,7 @@ shape = SubResource("RectangleShape2D_fegom")
 visible = false
 scale = Vector2(2, 2)
 
+[connection signal="broke" from="." to="." method="_on_broke"]
 [connection signal="input_event" from="MouseDetector" to="." method="_on_mouse_detector_input_event"]
 [connection signal="mouse_entered" from="MouseDetector" to="." method="_on_mouse_detector_mouse_entered"]
 [connection signal="mouse_exited" from="MouseDetector" to="." method="_on_mouse_detector_mouse_exited"]

@@ -14,6 +14,12 @@ config/name="Space Hunter"
 run/main_scene="uid://b84h2yjy4sg0g"
 config/features=PackedStringArray("4.6", "Forward Plus")
 
+[autoload]
+
+Inventory="*uid://cwdbgp0vspopt"
+GameData="*uid://b21whmsnsbg6v"
+MissionManager="*uid://cejm2uaohlgqn"
+
 [display]
 
 window/size/viewport_width=1600
@@ -24,6 +30,9 @@ window/size/viewport_height=900
 tile=""
 entity=""
 player=""
+border_tile=""
+chair=""
+player_bullet=""
 
 [input]
 

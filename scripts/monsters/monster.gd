@@ -4,6 +4,9 @@ class_name Monster
 @export var world: Node2D
 @export var player: Node2D
 
+const IMPACT_FORCE: float = 2000.0
+
+var damage: float
 var id: String = generate_uuid()
 var data: Dictionary[String, Variant] = {}
 
@@ -37,3 +40,8 @@ func load_data(_data: Dictionary) -> void:
 		data[i] = _data[i]
 		if i in self:
 			set(i, _data[i])
+
+func _on_area_2d_body_entered(body: Node2D) -> void:
+	if body.is_in_group("player"):
+		body.hit(damage)
+		body.velocity += (body.position - position).normalized() * IMPACT_FORCE
