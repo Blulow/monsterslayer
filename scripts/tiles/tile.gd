@@ -2,6 +2,7 @@ extends StaticBody2D
 class_name Tile
 
 @export var world: Node2D
+@export var player: Node2D
 @export var break_time: float = 1.0
 @export var pickable_scene: PackedScene = preload("res://scenes/pickables/pickable.tscn")
 

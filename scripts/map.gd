@@ -173,6 +173,7 @@ func spawn_tile(tile: Node2D, pos: Vector2, border_tile: bool = false) -> void:
 	world.add_child(tile)
 	tile.position = pos
 	tile.world = world
+	tile.player = player
 	if border_tile:
 		tile.add_to_group("border_tile")
 
