@@ -1,0 +1,15 @@
+[gd_resource type="Resource" script_class="Dialogues" format=3 uid="uid://db8bk6csfqyyk"]
+
+[ext_resource type="Script" uid="uid://k46sttnuk8ql" path="res://scripts/dialogue_resource.gd" id="1_80afn"]
+[ext_resource type="Script" uid="uid://1jk7hx0jn45v" path="res://scripts/dialogues.gd" id="2_swdin"]
+
+[sub_resource type="Resource" id="Resource_80afn"]
+script = ExtResource("1_80afn")
+dialogue = Array[String](["Let’s start off with collecting the essence of this place!"])
+metadata/_custom_type_script = "uid://k46sttnuk8ql"
+
+[resource]
+script = ExtResource("2_swdin")
+dialogues = Dictionary[String, ExtResource("1_80afn")]({
+"mission_dialogue_01": SubResource("Resource_80afn")
+})

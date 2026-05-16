@@ -2,7 +2,6 @@ extends Node2D
 
 @export var world: Node2D
 @export var player: Node2D
-@export var mission_manager: Node2D
 
 const MAP_WIDTH: int = 64
 const MAP_HEIGHT: int = 64
@@ -45,7 +44,6 @@ func _ready() -> void:
 	var flag: Node2D = flag_scene.instantiate()
 	world.add_child(flag)
 	flag.position = player.position
-	flag.mission_manager = mission_manager
 
 func _process(delta: float) -> void:
 	for y in range(MAP_HEIGHT / CHUNK_SIZE):

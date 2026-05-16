@@ -15,10 +15,8 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = 1006.0
-offset_top = 132.0
-offset_right = 1147.75
-offset_bottom = 269.5
+offset_right = 141.75
+offset_bottom = 137.5
 grow_horizontal = 2
 grow_vertical = 2
 scale = Vector2(4, 4)
@@ -45,3 +43,35 @@ vertical_scroll_mode = 4
 layout_mode = 2
 size_flags_horizontal = 3
 theme_override_constants/separation = 25
+
+[node name="GatherUI" type="Control" parent="." unique_id=665407023]
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Time" type="Label" parent="GatherUI" unique_id=413888156]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 554.0
+offset_right = 204.0
+offset_bottom = 600.0
+theme_override_font_sizes/font_size = 33
+text = "UNDER 9999 SECONDS"
+
+[node name="Health" type="Label" parent="GatherUI" unique_id=822906233]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 604.0
+offset_right = 259.0
+offset_bottom = 650.0
+theme_override_font_sizes/font_size = 33
+text = "UNDER 9999 DAMAGE"
+
+[node name="Order" type="Label" parent="GatherUI" unique_id=2040892360]
+layout_mode = 0
+offset_left = 6.0
+offset_top = 652.0
+offset_right = 259.0
+offset_bottom = 698.0
+theme_override_font_sizes/font_size = 33
+text = "IN ORDER"

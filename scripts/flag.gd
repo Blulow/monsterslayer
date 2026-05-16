@@ -1,7 +1,5 @@
 extends Area2D
 
-@export var mission_manager: Node2D
-
 var first_time: bool = true
 
 func _on_body_entered(body: Node2D) -> void:
@@ -12,4 +10,4 @@ func _on_body_entered(body: Node2D) -> void:
 		return
 		
 	if GameData.current_mission_id:
-		print(MissionManager.check_mission())
+		MissionManager.check_mission()
