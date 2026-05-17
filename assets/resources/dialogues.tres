@@ -1,15 +1,75 @@
 [gd_resource type="Resource" script_class="Dialogues" format=3 uid="uid://db8bk6csfqyyk"]
 
-[ext_resource type="Script" uid="uid://k46sttnuk8ql" path="res://scripts/dialogue_resource.gd" id="1_80afn"]
-[ext_resource type="Script" uid="uid://1jk7hx0jn45v" path="res://scripts/dialogues.gd" id="2_swdin"]
+[ext_resource type="Script" uid="uid://k46sttnuk8ql" path="res://scripts/ui/dialogue/dialogue_resource.gd" id="1_80afn"]
+[ext_resource type="Script" uid="uid://1jk7hx0jn45v" path="res://scripts/ui/dialogue/dialogues.gd" id="2_swdin"]
 
 [sub_resource type="Resource" id="Resource_80afn"]
 script = ExtResource("1_80afn")
 dialogue = Array[String](["Let’s start off with collecting the essence of this place!"])
 metadata/_custom_type_script = "uid://k46sttnuk8ql"
 
+[sub_resource type="Resource" id="Resource_swdin"]
+script = ExtResource("1_80afn")
+dialogue = Array[String](["Alright, demands’ getting higher, can you do it?"])
+metadata/_custom_type_script = "uid://k46sttnuk8ql"
+
+[sub_resource type="Resource" id="Resource_itm7n"]
+script = ExtResource("1_80afn")
+dialogue = Array[String](["Now, there are some minerals hidden in the depths, can you get them?"])
+metadata/_custom_type_script = "uid://k46sttnuk8ql"
+
+[sub_resource type="Resource" id="Resource_425w8"]
+script = ExtResource("1_80afn")
+dialogue = Array[String](["Oh! These minerals here need some speed for getting it, or else it will fill the place up with toxic gas!"])
+metadata/_custom_type_script = "uid://k46sttnuk8ql"
+
+[sub_resource type="Resource" id="Resource_gwwh2"]
+script = ExtResource("1_80afn")
+dialogue = Array[String](["Now, some new creatures exist here, get them!"])
+metadata/_custom_type_script = "uid://k46sttnuk8ql"
+
+[sub_resource type="Resource" id="Resource_3ebel"]
+script = ExtResource("1_80afn")
+dialogue = Array[String](["Nice! It’s time to up the game, get them in order, or the monsters will not be pleased!"])
+metadata/_custom_type_script = "uid://k46sttnuk8ql"
+
+[sub_resource type="Resource" id="Resource_cyqc0"]
+script = ExtResource("1_80afn")
+dialogue = Array[String](["Okay, now the demands’ getting a bit more ridiculous.."])
+metadata/_custom_type_script = "uid://k46sttnuk8ql"
+
+[sub_resource type="Resource" id="Resource_02x0g"]
+script = ExtResource("1_80afn")
+dialogue = Array[String]([" Alright, you would need to be real careful from here."])
+metadata/_custom_type_script = "uid://k46sttnuk8ql"
+
+[sub_resource type="Resource" id="Resource_v53pu"]
+script = ExtResource("1_80afn")
+dialogue = Array[String](["It seems like you didn't pass the mission, come back and give everything at once, I'll restart this for you now."])
+metadata/_custom_type_script = "uid://k46sttnuk8ql"
+
+[sub_resource type="Resource" id="Resource_078vd"]
+script = ExtResource("1_80afn")
+dialogue = Array[String](["Ooh, that was a close one, hey be careful next time!"])
+metadata/_custom_type_script = "uid://k46sttnuk8ql"
+
+[sub_resource type="Resource" id="Resource_q381k"]
+script = ExtResource("1_80afn")
+dialogue = Array[String](["Space hunter! First day on the job to earn back some big money? Ha.. Well luckily I’m here to guide you.", "Your goal is to complete the missions given to you, which includes gathering different kinds of items, press Q to see them, and E for your inventory!", "Once a mission is finished, go back to the starting point and cash that in, and once you finish all the missions, you get the BOUNTY.", "And… I forgot to mention this suit, you’re wearing? It has a function to climb walls, and your gun can drill out rocks if you’re stuck.", "Well then have fun out there, and good luck!"])
+metadata/_custom_type_script = "uid://k46sttnuk8ql"
+
 [resource]
 script = ExtResource("2_swdin")
 dialogues = Dictionary[String, ExtResource("1_80afn")]({
-"mission_dialogue_01": SubResource("Resource_80afn")
+"died": SubResource("Resource_078vd"),
+"intro": SubResource("Resource_q381k"),
+"mission_dialogue_01": SubResource("Resource_80afn"),
+"mission_dialogue_02": SubResource("Resource_swdin"),
+"mission_dialogue_03": SubResource("Resource_itm7n"),
+"mission_dialogue_04": SubResource("Resource_425w8"),
+"mission_dialogue_05": SubResource("Resource_gwwh2"),
+"mission_dialogue_06": SubResource("Resource_3ebel"),
+"mission_dialogue_07": SubResource("Resource_cyqc0"),
+"mission_dialogue_09": SubResource("Resource_02x0g"),
+"restart": SubResource("Resource_v53pu")
 })

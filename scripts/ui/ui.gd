@@ -5,6 +5,9 @@ extends CanvasLayer
 @onready var health = $Health
 @onready var time = $Time
 
+var first_spawn: bool = true
+var progress: float = 0.5
+
 func _ready() -> void:
 	health.text = "Health: " + str(int(GameData.health))
 	inventory_ui.visible = false
@@ -17,3 +20,11 @@ func _process(delta: float) -> void:
 		gather_list.visible = not gather_list.visible
 	
 	time.text = "Elapsed Time: " + str(int(GameData.time))
+	
+	if first_spawn:
+		if progress < 1:
+			$MapTransition.set_instance_shader_parameter("progress", progress)
+			progress += 0.01
+		else:
+			$MapTransition.visible = false
+			first_spawn = false

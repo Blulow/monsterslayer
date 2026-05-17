@@ -20,6 +20,7 @@ func _process(delta: float) -> void:
 			skip_dialogue = true
 		if typed:
 			if last:
+				Dialogue.dialogue_finish.emit()
 				visible = false
 			next_dialogue.emit()
 
@@ -54,7 +55,6 @@ func change_label(text: String, _last: bool = false) -> void:
 		var delay: float = get_char_delay(char)
 		await get_tree().create_timer(delay).timeout
 	typed = true
-	Dialogue.dialogue_finish.emit()
 	last = _last
 	get_tree().paused = false
 

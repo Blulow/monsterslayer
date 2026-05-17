@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://cc522bkjf470l"]
+
+[ext_resource type="Shader" uid="uid://bxf1a17ygsy36" path="res://assets/shaders/map_transition.gdshader" id="1_6kj7w"]
+[ext_resource type="Script" uid="uid://dylg8bgrqkkdi" path="res://scripts/ui/map_transition.gd" id="2_05nhn"]
+
+[sub_resource type="Gradient" id="Gradient_p57ef"]
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_p57ef"]
+gradient = SubResource("Gradient_p57ef")
+
+[sub_resource type="Gradient" id="Gradient_u5sy4"]
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_gee14"]
+gradient = SubResource("Gradient_u5sy4")
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_u5sy4"]
+shader = ExtResource("1_6kj7w")
+shader_parameter/center = Vector2(0.5, 0.5)
+shader_parameter/backColor = Vector3(0, 0, 0)
+shader_parameter/from_texture = SubResource("GradientTexture2D_p57ef")
+shader_parameter/to_texture = SubResource("GradientTexture2D_gee14")
+
+[node name="MapTransition" type="ColorRect" unique_id=580056010]
+process_mode = 3
+material = SubResource("ShaderMaterial_u5sy4")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 1)
+script = ExtResource("2_05nhn")

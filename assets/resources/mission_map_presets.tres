@@ -1,0 +1,82 @@
+[gd_resource type="Resource" format=3 uid="uid://ybt6hnh7a0gr"]
+
+[ext_resource type="Script" uid="uid://dn66xgjtmwk6t" path="res://scripts/mission_map_presets.gd" id="1_3kr7y"]
+[ext_resource type="Script" uid="uid://dphmbmykxcgpn" path="res://scripts/map_preset.gd" id="1_k7j3b"]
+
+[sub_resource type="Resource" id="Resource_k7j3b"]
+script = ExtResource("1_k7j3b")
+ore_rarity = Array[float]([0.0, 0.0, 0.0])
+monster_count = Array[int]([0, 0, 0])
+map_size = Vector2(16, 16)
+metadata/_custom_type_script = "uid://dphmbmykxcgpn"
+
+[sub_resource type="Resource" id="Resource_a6fvn"]
+script = ExtResource("1_k7j3b")
+ore_rarity = Array[float]([0.033, 0.034, 0.035])
+monster_count = Array[int]([0, 0, 0])
+map_size = Vector2(16, 16)
+metadata/_custom_type_script = "uid://dphmbmykxcgpn"
+
+[sub_resource type="Resource" id="Resource_gsu7a"]
+script = ExtResource("1_k7j3b")
+ore_rarity = Array[float]([0.05, 0.053, 0.056])
+monster_count = Array[int]([0, 0, 0])
+map_size = Vector2(16, 16)
+metadata/_custom_type_script = "uid://dphmbmykxcgpn"
+
+[sub_resource type="Resource" id="Resource_ov67j"]
+script = ExtResource("1_k7j3b")
+ore_rarity = Array[float]([0.0, 0.0, 0.0])
+monster_count = Array[int]([1, 1, 1])
+map_size = Vector2(32, 32)
+metadata/_custom_type_script = "uid://dphmbmykxcgpn"
+
+[sub_resource type="Resource" id="Resource_atbwh"]
+script = ExtResource("1_k7j3b")
+ore_rarity = Array[float]([0.0, 0.0, 0.0])
+monster_count = Array[int]([3, 3, 3])
+map_size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dphmbmykxcgpn"
+
+[sub_resource type="Resource" id="Resource_iqg1e"]
+script = ExtResource("1_k7j3b")
+ore_rarity = Array[float]([0.0, 0.0, 0.0])
+monster_count = Array[int]([3, 3, 3])
+map_size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dphmbmykxcgpn"
+
+[sub_resource type="Resource" id="Resource_3dam7"]
+script = ExtResource("1_k7j3b")
+ore_rarity = Array[float]([0.1, 0.111, 0.125])
+monster_count = Array[int]([3, 3, 3])
+map_size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dphmbmykxcgpn"
+
+[sub_resource type="Resource" id="Resource_47vlq"]
+script = ExtResource("1_k7j3b")
+ore_rarity = Array[float]([0.1, 0.111, 0.125])
+monster_count = Array[int]([3, 3, 3])
+map_size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dphmbmykxcgpn"
+
+[sub_resource type="Resource" id="Resource_tv28d"]
+script = ExtResource("1_k7j3b")
+ore_rarity = Array[float]([0.1, 0.111, 0.125])
+monster_count = Array[int]([3, 3, 3])
+map_size = Vector2(64, 64)
+metadata/_custom_type_script = "uid://dphmbmykxcgpn"
+
+[resource]
+script = ExtResource("1_3kr7y")
+map_presets = Dictionary[int, ExtResource("1_k7j3b")]({
+1: SubResource("Resource_k7j3b"),
+2: SubResource("Resource_a6fvn"),
+3: SubResource("Resource_gsu7a"),
+4: SubResource("Resource_gsu7a"),
+5: SubResource("Resource_ov67j"),
+6: SubResource("Resource_atbwh"),
+7: SubResource("Resource_iqg1e"),
+8: SubResource("Resource_3dam7"),
+9: SubResource("Resource_47vlq"),
+10: SubResource("Resource_tv28d")
+})

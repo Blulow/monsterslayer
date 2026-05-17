@@ -5,4 +5,6 @@
 [node name="MissionManager" type="Node2D" unique_id=951543158]
 script = ExtResource("1_6v4ws")
 
+[connection signal="map_closed" from="." to="." method="_on_map_closed"]
 [connection signal="mission_finish" from="." to="." method="_on_mission_finish"]
+[connection signal="mission_restart" from="." to="." method="_on_mission_restart"]

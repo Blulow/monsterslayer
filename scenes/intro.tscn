@@ -1,0 +1,75 @@
+[gd_scene format=3 uid="uid://bemovpjnso4jv"]
+
+[ext_resource type="Script" uid="uid://dw4qscyqj0wth" path="res://scripts/intro.gd" id="1_ioskq"]
+[ext_resource type="Script" uid="uid://bayr34hurnvwn" path="res://scripts/ui/ui.gd" id="2_wfs7u"]
+[ext_resource type="PackedScene" uid="uid://cc522bkjf470l" path="res://scenes/map_transition.tscn" id="3_es01l"]
+[ext_resource type="PackedScene" uid="uid://8bipedqkbque" path="res://scenes/inventory_ui.tscn" id="4_0naf5"]
+[ext_resource type="PackedScene" uid="uid://ciouvrea0bo61" path="res://scenes/dialogue_ui.tscn" id="5_bu1yb"]
+[ext_resource type="FontFile" uid="uid://cl7l52ax2o85j" path="res://assets/BluFont.ttf" id="5_es01l"]
+
+[node name="Intro" type="Node2D" unique_id=1330716752]
+script = ExtResource("1_ioskq")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1913967531]
+script = ExtResource("2_wfs7u")
+
+[node name="MapTransition" parent="CanvasLayer" unique_id=580056010 instance=ExtResource("3_es01l")]
+
+[node name="InventoryUI" parent="CanvasLayer" unique_id=1070499846 instance=ExtResource("4_0naf5")]
+offset_left = 996.0
+offset_top = 160.0
+offset_right = 996.0
+offset_bottom = 160.0
+player_inventory = true
+
+[node name="Label" type="Label" parent="CanvasLayer/InventoryUI" unique_id=1265059716]
+layout_mode = 0
+offset_left = 9.0
+offset_top = -44.0
+offset_right = 200.0
+offset_bottom = 13.0
+theme_override_fonts/font = ExtResource("5_es01l")
+theme_override_font_sizes/font_size = 41
+text = "Inventory:"
+
+[node name="GatherList" parent="CanvasLayer" unique_id=578894484 instance=ExtResource("4_0naf5")]
+offset_left = 34.0
+offset_top = 157.0
+offset_right = 34.0
+offset_bottom = 157.0
+gather_inventory = true
+
+[node name="Label" type="Label" parent="CanvasLayer/GatherList" unique_id=1207624402]
+layout_mode = 0
+offset_left = 7.0
+offset_top = -38.0
+offset_right = 152.0
+offset_bottom = 17.0
+theme_override_fonts/font = ExtResource("5_es01l")
+theme_override_font_sizes/font_size = 40
+text = "Gather:"
+
+[node name="Health" type="Label" parent="CanvasLayer" unique_id=1901431866]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 23.0
+grow_horizontal = 0
+text = "Health: 9999"
+
+[node name="Time" type="Label" parent="CanvasLayer" unique_id=1728993468]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -102.0
+offset_top = 22.0
+offset_bottom = 45.0
+grow_horizontal = 0
+text = "Elapsed Time: 9999"
+
+[node name="DialogueUI" parent="CanvasLayer" unique_id=1695738788 instance=ExtResource("5_bu1yb")]
+process_mode = 3
+metadata/_edit_use_anchors_ = true

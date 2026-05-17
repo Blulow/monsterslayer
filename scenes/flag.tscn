@@ -6,7 +6,7 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_32e5v"]
 size = Vector2(64, 64)
 
-[node name="Flag" type="Area2D" unique_id=456955793]
+[node name="Flag" type="Area2D" unique_id=456955793 groups=["flag"]]
 script = ExtResource("1_32e5v")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=596326357]

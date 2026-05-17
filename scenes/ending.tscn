@@ -1,0 +1,66 @@
+[gd_scene format=3 uid="uid://wv7l7r6ihy8a"]
+
+[ext_resource type="Script" uid="uid://u4gayev5igt0" path="res://scripts/ending.gd" id="1_2x1jc"]
+[ext_resource type="PackedScene" uid="uid://dfwg1kdbt4iu2" path="res://scenes/coin_dispenser.tscn" id="2_2x1jc"]
+[ext_resource type="PackedScene" uid="uid://bl7b16g8ttnby" path="res://scenes/player.tscn" id="2_fyrdv"]
+[ext_resource type="PackedScene" uid="uid://cc522bkjf470l" path="res://scenes/map_transition.tscn" id="2_nfmnx"]
+[ext_resource type="FontFile" uid="uid://cl7l52ax2o85j" path="res://assets/BluFont.ttf" id="5_qa3ag"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_dke7t"]
+
+[node name="Ending" type="Node2D" unique_id=1170559434]
+script = ExtResource("1_2x1jc")
+
+[node name="Coins" type="Node2D" parent="." unique_id=1168226597]
+
+[node name="CoinDispenser" parent="Coins" unique_id=696315180 node_paths=PackedStringArray("world") instance=ExtResource("2_2x1jc")]
+position = Vector2(19, 19)
+rotation = -0.6981317
+world = NodePath("..")
+
+[node name="CoinDispenser2" parent="Coins" unique_id=644018136 node_paths=PackedStringArray("world") instance=ExtResource("2_2x1jc")]
+position = Vector2(1591.9998, 10.000011)
+rotation = 0.8150688
+world = NodePath("..")
+
+[node name="Walls" type="Node2D" parent="Coins" unique_id=755370448]
+
+[node name="Wall1" type="StaticBody2D" parent="Coins/Walls" unique_id=1370845735]
+position = Vector2(800, 900)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coins/Walls/Wall1" unique_id=1627942148]
+shape = SubResource("WorldBoundaryShape2D_dke7t")
+
+[node name="Wall2" type="StaticBody2D" parent="Coins/Walls" unique_id=1700285865]
+position = Vector2(0, 450)
+rotation = 1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coins/Walls/Wall2" unique_id=1940183304]
+shape = SubResource("WorldBoundaryShape2D_dke7t")
+
+[node name="Wall3" type="StaticBody2D" parent="Coins/Walls" unique_id=227920027]
+position = Vector2(1600, 450)
+rotation = -1.5707964
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Coins/Walls/Wall3" unique_id=1985865607]
+shape = SubResource("WorldBoundaryShape2D_dke7t")
+
+[node name="Player" parent="." unique_id=90927509 node_paths=PackedStringArray("world") instance=ExtResource("2_fyrdv")]
+position = Vector2(800, 450)
+scale = Vector2(6.56, 6.56)
+world = NodePath("../Coins")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=1780380540]
+
+[node name="MapTransition" parent="CanvasLayer" unique_id=580056010 instance=ExtResource("2_nfmnx")]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1427633399]
+offset_left = 379.0
+offset_top = 76.0
+offset_right = 1211.0
+offset_bottom = 289.0
+theme_override_fonts/font = ExtResource("5_qa3ag")
+theme_override_font_sizes/font_size = 79
+text = "CONGRATULATIONS YOU'VE COMPLETED THE MISSIONS, THE BOUNTY IS YOURS!"
+horizontal_alignment = 1
+autowrap_mode = 2

@@ -1,90 +1,84 @@
 [gd_resource type="Resource" script_class="Mission" format=3 uid="uid://b4vqp8nr43k8s"]
 
 [ext_resource type="Script" uid="uid://b1ddupshv7jjf" path="res://scripts/missions/mission_condition.gd" id="1_na2il"]
-[ext_resource type="Script" uid="uid://32b782q1xywj" path="res://scripts/item.gd" id="2_c0cc1"]
+[ext_resource type="Script" uid="uid://32b782q1xywj" path="res://scripts/ui/inventory/item.gd" id="2_dkbix"]
 [ext_resource type="Script" uid="uid://culek8iqqvhgo" path="res://scripts/missions/mission_condition_configs/item_condition_config.gd" id="3_dkbix"]
 [ext_resource type="Script" uid="uid://dkel5phw43w3j" path="res://scripts/missions/mission_condition_configs/time_condition_config.gd" id="4_dkbix"]
 [ext_resource type="Script" uid="uid://dxjjl0mhphiop" path="res://scripts/missions/mission_condition_configs/health_condition_config.gd" id="4_v2o67"]
 [ext_resource type="Script" uid="uid://bnig4gtuos07r" path="res://scripts/missions/mission_condition_configs/order_condition_config.gd" id="5_v2o67"]
 [ext_resource type="Script" uid="uid://b8sl68c3h5kia" path="res://scripts/missions/mission.gd" id="5_y8dm1"]
 
-[sub_resource type="Resource" id="Resource_y8dm1"]
-script = ExtResource("2_c0cc1")
+[sub_resource type="Resource" id="Resource_dkbix"]
+script = ExtResource("2_dkbix")
 name = "Ground Monster Piece"
-count = 3
+count = 2
+metadata/_custom_type_script = "uid://32b782q1xywj"
+
+[sub_resource type="Resource" id="Resource_v2o67"]
+script = ExtResource("2_dkbix")
+name = "Air Monster Piece"
+count = 2
+metadata/_custom_type_script = "uid://32b782q1xywj"
+
+[sub_resource type="Resource" id="Resource_y8dm1"]
+script = ExtResource("2_dkbix")
+name = "Star Monster Piece"
+count = 2
 metadata/_custom_type_script = "uid://32b782q1xywj"
 
 [sub_resource type="Resource" id="Resource_7q056"]
-script = ExtResource("2_c0cc1")
-name = "Air Monster Piece"
-count = 3
+script = ExtResource("2_dkbix")
+name = "Calaminite"
+count = 2
 metadata/_custom_type_script = "uid://32b782q1xywj"
 
 [sub_resource type="Resource" id="Resource_h84ep"]
-script = ExtResource("2_c0cc1")
-name = "Star Monster Piece"
-count = 3
+script = ExtResource("2_dkbix")
+name = "Tenmanite"
+count = 2
 metadata/_custom_type_script = "uid://32b782q1xywj"
 
 [sub_resource type="Resource" id="Resource_h3jys"]
-script = ExtResource("2_c0cc1")
-name = "Space Rock"
-count = 20
+script = ExtResource("2_dkbix")
+name = "Chair"
+count = 2
 metadata/_custom_type_script = "uid://32b782q1xywj"
 
 [sub_resource type="Resource" id="Resource_pw5f2"]
-script = ExtResource("2_c0cc1")
-name = "Calaminite"
-count = 3
-metadata/_custom_type_script = "uid://32b782q1xywj"
+script = ExtResource("3_dkbix")
+items = Array[ExtResource("2_dkbix")]([SubResource("Resource_dkbix"), SubResource("Resource_v2o67"), SubResource("Resource_y8dm1"), SubResource("Resource_7q056"), SubResource("Resource_h84ep"), SubResource("Resource_h3jys")])
+metadata/_custom_type_script = "uid://culek8iqqvhgo"
 
 [sub_resource type="Resource" id="Resource_6clcs"]
-script = ExtResource("2_c0cc1")
-name = "Tenmanite"
-count = 3
-metadata/_custom_type_script = "uid://32b782q1xywj"
+script = ExtResource("1_na2il")
+config = SubResource("Resource_pw5f2")
+metadata/_custom_type_script = "uid://b1ddupshv7jjf"
 
 [sub_resource type="Resource" id="Resource_x5ft2"]
-script = ExtResource("2_c0cc1")
-name = "Chair"
-count = 3
-metadata/_custom_type_script = "uid://32b782q1xywj"
+script = ExtResource("4_dkbix")
+time = 450.0
+metadata/_custom_type_script = "uid://dkel5phw43w3j"
+
+[sub_resource type="Resource" id="Resource_7bbbo"]
+script = ExtResource("1_na2il")
+type = 1
+config = SubResource("Resource_x5ft2")
+metadata/_custom_type_script = "uid://b1ddupshv7jjf"
 
 [sub_resource type="Resource" id="Resource_sln0w"]
-script = ExtResource("3_dkbix")
-items = Array[ExtResource("2_c0cc1")]([SubResource("Resource_y8dm1"), SubResource("Resource_7q056"), SubResource("Resource_h84ep"), SubResource("Resource_h3jys"), SubResource("Resource_pw5f2"), SubResource("Resource_6clcs"), SubResource("Resource_x5ft2")])
-metadata/_custom_type_script = "uid://culek8iqqvhgo"
+script = ExtResource("5_v2o67")
+item_order = Array[String](["Tenmanite", "Ground Monster Piece", "Calaminite", "Star Monster Piece", "Chair", "Air Monster Piece"])
+metadata/_custom_type_script = "uid://bnig4gtuos07r"
 
 [sub_resource type="Resource" id="Resource_wqakn"]
 script = ExtResource("1_na2il")
-config = SubResource("Resource_sln0w")
-metadata/_custom_type_script = "uid://b1ddupshv7jjf"
-
-[sub_resource type="Resource" id="Resource_7bbbo"]
-script = ExtResource("4_dkbix")
-time = 300.0
-metadata/_custom_type_script = "uid://dkel5phw43w3j"
-
-[sub_resource type="Resource" id="Resource_wlo7n"]
-script = ExtResource("1_na2il")
-type = 1
-config = SubResource("Resource_7bbbo")
-metadata/_custom_type_script = "uid://b1ddupshv7jjf"
-
-[sub_resource type="Resource" id="Resource_dkbix"]
-script = ExtResource("5_v2o67")
-item_order = Array[String](["Tenmanite", "Ground Monster Piece", "Calaminite", "Star Monster Piece", "Space Rock", "Chair", "Air Monster Piece"])
-metadata/_custom_type_script = "uid://bnig4gtuos07r"
-
-[sub_resource type="Resource" id="Resource_v2o67"]
-script = ExtResource("1_na2il")
 type = 3
-config = SubResource("Resource_dkbix")
+config = SubResource("Resource_sln0w")
 metadata/_custom_type_script = "uid://b1ddupshv7jjf"
 
 [sub_resource type="Resource" id="Resource_mvcsi"]
 script = ExtResource("4_v2o67")
-health = 20.0
+health = 30.0
 metadata/_custom_type_script = "uid://dxjjl0mhphiop"
 
 [sub_resource type="Resource" id="Resource_ct4r6"]
@@ -95,4 +89,4 @@ metadata/_custom_type_script = "uid://b1ddupshv7jjf"
 
 [resource]
 script = ExtResource("5_y8dm1")
-conditions = Array[ExtResource("1_na2il")]([SubResource("Resource_wqakn"), SubResource("Resource_wlo7n"), SubResource("Resource_v2o67"), SubResource("Resource_ct4r6")])
+conditions = Array[ExtResource("1_na2il")]([SubResource("Resource_6clcs"), SubResource("Resource_7bbbo"), SubResource("Resource_wqakn"), SubResource("Resource_ct4r6")])

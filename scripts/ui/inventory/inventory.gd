@@ -20,3 +20,7 @@ func add_item(_name: String, texture: Texture2D) -> void:
 		inventory[_name] = [item_textures[_name], 1]
 	
 	inventory_update.emit(inventory)
+
+func clear_items() -> void:
+	inventory.clear()
+	inventory_update.emit(inventory)

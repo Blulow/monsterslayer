@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b1ddupshv7jjf" path="res://scripts/missions/mission_condition.gd" id="1_744g6"]
 [ext_resource type="Script" uid="uid://culek8iqqvhgo" path="res://scripts/missions/mission_condition_configs/item_condition_config.gd" id="2_1db0a"]
-[ext_resource type="Script" uid="uid://32b782q1xywj" path="res://scripts/item.gd" id="2_teufa"]
+[ext_resource type="Script" uid="uid://32b782q1xywj" path="res://scripts/ui/inventory/item.gd" id="2_teufa"]
 [ext_resource type="Script" uid="uid://b8sl68c3h5kia" path="res://scripts/missions/mission.gd" id="3_teufa"]
 
 [sub_resource type="Resource" id="Resource_1db0a"]

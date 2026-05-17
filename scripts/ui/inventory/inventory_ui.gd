@@ -23,6 +23,10 @@ func _ready() -> void:
 		MissionManager.mission_start.connect(_on_mission_start)
 
 func _on_mission_start(items: Array[Item], time: float, health: float, item_order: Array[String]):
+	time_label.visible = false
+	health_label.visible = false
+	order_label.visible = false
+	
 	var _items: Dictionary[String, Array] = {}
 	
 	if item_order:

@@ -2,9 +2,10 @@ extends Node2D
 
 @export var world: Node2D
 @export var player: Node2D
+@export var health_label: Label
 
-const MAP_WIDTH: int = 64
-const MAP_HEIGHT: int = 64
+var MAP_WIDTH: int = 64
+var MAP_HEIGHT: int = 64
 const NOISE_THRESHOLD: float = 0.1
 const TILE_SIZE: int = 64
 const CHUNK_SIZE: int = 16
@@ -28,24 +29,54 @@ var map: Array
 var loaded_chunks: Dictionary = {}
 var unloaded_entities: Dictionary = {}
 
+var mission_map_presets: Resource = preload("res://assets/resources/mission_map_presets.tres")
+
 func _ready() -> void:
-	noise.seed = randi()
-	noise.frequency = 0.1
-	
-	map = generate_map()
-	add_ores_to_map(2, 0.1)
-	add_ores_to_map(3, 0.111)
-	add_ores_to_map(4, 0.125)
-	spawn_tile_border()
-	spawn_monster(monsters["ground_monster"], 5, 5, 20, 20)
-	spawn_monster(monsters["air_monster"], 5, 5, 20, 20)
-	spawn_monster(monsters["star_monster"], 5, 5, 20, 20)
+	MissionManager.init()
+	MissionManager.map_closed.connect(_on_map_closed)
+	player.died.connect(_on_player_died)
 	
 	var flag: Node2D = flag_scene.instantiate()
 	world.add_child(flag)
-	flag.position = player.position
+	flag.position = Vector2.ZERO
+	initiate_map(1)
+
+func initiate_map(mission_id: int) -> void:
+	if mission_id > 10: return
+	
+	for i in world.get_children():
+		if not i.is_in_group("player") and not i.is_in_group("flag"):
+			i.queue_free()
+	loaded_chunks.clear()
+	unloaded_entities.clear()
+	Inventory.clear_items()
+	player.position = Vector2.ZERO
+	GameData.health = GameData.MAX_HEALTH
+	GameData.time = 0.0
+	health_label.text = "Health: 50"
+	
+	noise.seed = randi()
+	noise.frequency = 0.1
+	
+	var preset: MapPreset = mission_map_presets.map_presets[mission_id]
+	MAP_WIDTH = preset.map_size.x
+	MAP_HEIGHT = preset.map_size.y
+	
+	map = generate_map()
+	add_ores_to_map(2, preset.ore_rarity[0])
+	add_ores_to_map(3, preset.ore_rarity[1])
+	add_ores_to_map(4, preset.ore_rarity[2])
+	for i in range(preset.monster_count[0]):
+		spawn_monster(monsters["ground_monster"], MAP_WIDTH - 1, MAP_HEIGHT - 1, 0, 0)
+	for i in range(preset.monster_count[1]):
+		spawn_monster(monsters["air_monster"], MAP_WIDTH - 1, MAP_HEIGHT - 1, 0, 0)
+	for i in range(preset.monster_count[2]):
+		spawn_monster(monsters["star_monster"], MAP_WIDTH - 1, MAP_HEIGHT - 1, 0, 0)
+	spawn_tile_border(MAP_WIDTH, MAP_HEIGHT)
 
 func _process(delta: float) -> void:
+	if not map: return
+	
 	for y in range(MAP_HEIGHT / CHUNK_SIZE):
 		for x in range(MAP_WIDTH / CHUNK_SIZE):
 			var chunk_pos = Vector2(x, y) * CHUNK_SIZE
@@ -115,15 +146,15 @@ func add_ores_to_map(ore_id: int, rarity: float) -> void:
 		var i = poses[pos_i][3]
 		map[y][x][j][i] = ore_id
 
-func spawn_tile_border() -> void:
-	for i in range(-1, MAP_WIDTH + 1):
+func spawn_tile_border(width: float, height: float) -> void:
+	for i in range(-1, width + 1):
 		spawn_tile(get_tile(tile_scene), Vector2(i, -1) * TILE_SIZE, true)
-	for i in range(-1, MAP_WIDTH + 1):
-		spawn_tile(get_tile(tile_scene), Vector2(i, MAP_HEIGHT) * TILE_SIZE, true)
-	for i in range(0, MAP_HEIGHT):
+	for i in range(-1, width + 1):
+		spawn_tile(get_tile(tile_scene), Vector2(i, height) * TILE_SIZE, true)
+	for i in range(0, height):
 		spawn_tile(get_tile(tile_scene), Vector2(-1, i) * TILE_SIZE, true)
-	for i in range(0, MAP_HEIGHT):
-		spawn_tile(get_tile(tile_scene), Vector2(MAP_WIDTH, i) * TILE_SIZE, true)
+	for i in range(0, height):
+		spawn_tile(get_tile(tile_scene), Vector2(width, i) * TILE_SIZE, true)
 
 func spawn_chunk(chunk: Array, pos: Vector2) -> void:
 	for y in len(chunk):
@@ -223,3 +254,15 @@ func spawn_monster(monster: PackedScene, width: int, height: int, x: int, y: int
 		m.world = world
 		m.player = player
 		world.add_child(m)
+
+func _on_map_closed(mission_id: int) -> void:
+	initiate_map(mission_id)
+
+func _on_player_died() -> void:
+	MissionManager.call_deferred("emit_signal", "map_transition", GameData.current_mission_id)
+	
+	Dialogue.show_dialogue("died")
+	await Dialogue.dialogue_finish
+	
+	await MissionManager.map_closed
+	MissionManager.start_mission(GameData.current_mission_id)

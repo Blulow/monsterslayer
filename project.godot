@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Space Hunter"
-run/main_scene="uid://b84h2yjy4sg0g"
+run/main_scene="uid://bemovpjnso4jv"
 config/features=PackedStringArray("4.6", "Forward Plus")
 
 [autoload]
@@ -35,6 +35,7 @@ border_tile=""
 chair=""
 player_bullet=""
 monster=""
+flag=""
 
 [input]
 

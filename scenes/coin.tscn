@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://c1oo515t2ceug"]
+
+[ext_resource type="Texture2D" uid="uid://cye6eq7qubxdj" path="res://assets/images/coin.png" id="1_oh4eu"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_x8agi"]
+radius = 16.0
+height = 46.0
+
+[node name="Coin" type="RigidBody2D" unique_id=912674265]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=864051802]
+scale = Vector2(3, 3)
+texture = ExtResource("1_oh4eu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1093012586]
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_x8agi")

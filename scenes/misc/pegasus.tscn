@@ -1,13 +1,7 @@
 [gd_scene format=3 uid="uid://c7clm8c8qqbrs"]
 
 [ext_resource type="Script" uid="uid://b1axd464v7ovs" path="res://scripts/misc/pegasus.gd" id="1_bdol2"]
-
-[sub_resource type="Gradient" id="Gradient_2ove6"]
-offsets = PackedFloat32Array(0, 0.9939759)
-colors = PackedColorArray(0.64590454, 0.93436503, 0.97265625, 1, 0.64705884, 0.93333334, 0.972549, 1)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_bdol2"]
-gradient = SubResource("Gradient_2ove6")
+[ext_resource type="Texture2D" uid="uid://bqkyusq3fmteo" path="res://assets/images/pegasus_full.png" id="2_rqvke"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rqvke"]
 size = Vector2(64, 64)
@@ -17,7 +11,7 @@ modulate = Color(1, 1, 1, 0.6784314)
 script = ExtResource("1_bdol2")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=953128406]
-texture = SubResource("GradientTexture2D_bdol2")
+texture = ExtResource("2_rqvke")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1566829565]
 shape = SubResource("RectangleShape2D_rqvke")

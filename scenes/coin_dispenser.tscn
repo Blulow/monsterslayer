@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dfwg1kdbt4iu2"]
+
+[ext_resource type="Script" uid="uid://dcxm0h2s6bg0m" path="res://scripts/coin_dispenser.gd" id="1_rugbj"]
+
+[node name="CoinDispenser" type="Node2D" unique_id=696315180]
+script = ExtResource("1_rugbj")

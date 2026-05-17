@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ciouvrea0bo61"]
 
-[ext_resource type="Script" uid="uid://q2dku88i07aw" path="res://scripts/dialogue_ui.gd" id="1_6q285"]
+[ext_resource type="Script" uid="uid://q2dku88i07aw" path="res://scripts/ui/dialogue/dialogue_ui.gd" id="1_6q285"]
 [ext_resource type="Texture2D" uid="uid://85kf6y4awx3n" path="res://assets/images/dialogue_box.png" id="2_jx1sv"]
 
 [node name="DialogueUI" type="Control" unique_id=1695738788]
